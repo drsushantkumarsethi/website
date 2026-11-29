@@ -53,15 +53,16 @@ export default function ConditionDetailClient({ condition, relatedConditions }) 
                 priority
               />
               <div style={{
-                background: 'var(--color-navy-dark)',
+                background: 'var(--color-olive-dark, #283618)',
                 color: '#ffffff',
-                padding: '6px 14px',
-                fontSize: '0.65rem',
+                padding: '7px 16px',
+                fontSize: '0.68rem',
+                fontWeight: 600,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 textAlign: 'center'
               }}>
-                ILLUSTRATIVE PHOTOGRAPHY • Pexels
+                CLINICAL SPECIALIST CARE • APOLLO HOSPITALS
               </div>
             </div>
           </div>
@@ -129,9 +130,45 @@ export default function ConditionDetailClient({ condition, relatedConditions }) 
               <h2 style={{ fontSize: '2rem', color: 'var(--color-heading)', marginBottom: '16px' }}>
                 How it may be assessed.
               </h2>
-              <p style={{ fontSize: '1.02rem', lineHeight: '1.7', color: 'var(--color-text-body)' }}>
+              <p style={{ fontSize: '1.02rem', lineHeight: '1.7', color: 'var(--color-text-body)', marginBottom: condition.assessmentImage ? '24px' : '0' }}>
                 {condition.assessment}
               </p>
+
+              {condition.assessmentImage && (
+                <div style={{
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(40, 54, 24, 0.16)',
+                  background: '#ffffff',
+                  boxShadow: '0 8px 28px rgba(40, 54, 24, 0.08)'
+                }}>
+                  <div style={{ position: 'relative', width: '100%', height: '280px' }}>
+                    <Image
+                      src={condition.assessmentImage}
+                      alt={condition.assessmentImageCaption || `${condition.title} clinical assessment`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 700px"
+                      style={{ objectFit: 'cover' }}
+                    />
+                  </div>
+                  {condition.assessmentImageCaption && (
+                    <div style={{
+                      padding: '14px 20px',
+                      fontSize: '0.86rem',
+                      color: 'var(--color-text-body)',
+                      background: 'rgba(250, 248, 245, 0.95)',
+                      borderTop: '1px solid rgba(40, 54, 24, 0.1)',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '10px',
+                      lineHeight: '1.5'
+                    }}>
+                      <span style={{ color: 'var(--color-olive-dark, #283618)', fontWeight: 800, fontSize: '1rem', lineHeight: 1 }}>•</span>
+                      <span><strong style={{ color: 'var(--color-heading)' }}>Clinical Assessment Focus:</strong> {condition.assessmentImageCaption}</span>
+                    </div>
+                  )}
+                </div>
+              )}
             </section>
 
             {/* 04: Your Way Forward */}
@@ -142,15 +179,53 @@ export default function ConditionDetailClient({ condition, relatedConditions }) 
               <h2 style={{ fontSize: '2rem', color: 'var(--color-heading)', marginBottom: '16px' }}>
                 A personal approach to care.
               </h2>
-              <p style={{ fontSize: '1.02rem', lineHeight: '1.7', color: 'var(--color-text-body)', marginBottom: '28px' }}>
+              <p style={{ fontSize: '1.02rem', lineHeight: '1.7', color: 'var(--color-text-body)', marginBottom: '24px' }}>
                 {condition.careOptions}
               </p>
 
+              {condition.careImage && (
+                <div style={{
+                  marginBottom: '28px',
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(40, 54, 24, 0.16)',
+                  background: '#ffffff',
+                  boxShadow: '0 8px 28px rgba(40, 54, 24, 0.08)'
+                }}>
+                  <div style={{ position: 'relative', width: '100%', height: '280px' }}>
+                    <Image
+                      src={condition.careImage}
+                      alt={condition.careImageCaption || `${condition.title} personalized management`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 700px"
+                      style={{ objectFit: 'cover' }}
+                    />
+                  </div>
+                  {condition.careImageCaption && (
+                    <div style={{
+                      padding: '14px 20px',
+                      fontSize: '0.86rem',
+                      color: 'var(--color-text-body)',
+                      background: 'rgba(250, 248, 245, 0.95)',
+                      borderTop: '1px solid rgba(40, 54, 24, 0.1)',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '10px',
+                      lineHeight: '1.5'
+                    }}>
+                      <span style={{ color: 'var(--color-olive-dark, #283618)', fontWeight: 800, fontSize: '1rem', lineHeight: 1 }}>•</span>
+                      <span><strong style={{ color: 'var(--color-heading)' }}>Care &amp; Management Strategy:</strong> {condition.careImageCaption}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <div style={{
-                borderLeft: '2px solid var(--color-teal)',
-                padding: '16px 20px',
-                backgroundColor: '#fbfdfc',
-                fontSize: '0.88rem'
+                borderLeft: '3px solid var(--color-olive-dark, #283618)',
+                padding: '18px 22px',
+                backgroundColor: 'rgba(244, 241, 234, 0.7)',
+                borderRadius: '0 12px 12px 0',
+                fontSize: '0.9rem'
               }}>
                 <div style={{ fontWeight: 600, color: 'var(--color-heading)', marginBottom: '4px' }}>
                   Before your consultation

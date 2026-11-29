@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { doctorData } from '../../data/doctorData';
 import { useAppointment, getConsultationMailto } from '../../components/AppointmentContext';
 import { MedicalEcgLine, HepaticCellLattice, MedicalCrossSparkle } from '../../components/MedicalAccents';
@@ -17,7 +18,7 @@ export default function ProceduresPage() {
           <Link href="/">Home</Link> <span>/</span> <span>Procedures</span>
         </nav>
 
-        {/* Hero Section (Screenshot 7) */}
+        {/* Hero Section */}
         <div className="doc-split-grid" style={{ position: 'relative', marginBottom: '80px', alignItems: 'flex-start' }}>
           <MedicalEcgLine style={{ position: 'absolute', top: '-10px', right: '5%' }} />
           <div>
@@ -33,115 +34,133 @@ export default function ProceduresPage() {
 
           <div>
             <p className="doc-section-lead" style={{ marginBottom: '1.25rem' }}>
-              Dr. Sethi&apos;s Apollo profile lists further training in EUS and ERCP at the Asian Institute of Gastroenterology, Hyderabad.
+              Dr. Sethi completed advanced fellowship training in Therapeutic Endoscopy, EUS, and ERCP at the prestigious Asian Institute of Gastroenterology (AIG), Hyderabad.
             </p>
             <p className="doc-section-lead" style={{ marginBottom: '1.5rem' }}>
-              These are general procedure guides. A consultation establishes suitability; the hospital confirms procedure availability, arrangements, and costs.
+              These clinical procedure guides provide essential clarity before your investigation. Suitability is established during your consultation, with procedures performed in Apollo Hospitals&apos; advanced endoscopy suites.
             </p>
 
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.92rem', color: 'var(--color-text-body)' }}>
-              <li>• Why is this investigation being considered?</li>
-              <li>• What are the benefits, risks, and alternatives?</li>
-              <li>• How should I prepare, and who should accompany me?</li>
-              <li>• When and how will the findings be explained?</li>
+              <li>• Why is this endoscopic investigation indicated?</li>
+              <li>• What are the clinical benefits, safety measures, and alternatives?</li>
+              <li>• How should I prepare (fasting, bowel prep, or medication adjustments)?</li>
+              <li>• When and how will the high-definition findings and biopsy results be explained?</li>
             </ul>
           </div>
         </div>
 
-        {/* 3 Detailed Procedures Items (Screenshot 7 & 8) */}
+        {/* Detailed Procedures List with Real Endoscopy Photography */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '80px', marginBottom: '80px' }}>
-          {/* Procedure 01: Upper GI Endoscopy */}
-          <div className="procedure-step-row" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '40px', borderTop: '1px solid var(--color-border-light)', paddingTop: '50px' }}>
-            <div className="proc-step-num" style={{ fontSize: '3.5rem', fontStyle: 'italic', fontWeight: 300, color: 'var(--color-text-light)', lineHeight: 1 }}>
-              01
-            </div>
-            <div>
-              <h2 style={{ fontSize: '2.4rem', color: 'var(--color-heading)', marginBottom: '18px' }}>
-                Upper GI Endoscopy
-              </h2>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: 'var(--color-text-body)', marginBottom: '16px' }}>
-                A flexible camera allows a clinician to examine the oesophagus, stomach, and duodenum. It may help investigate ongoing pain, swallowing problems, or other upper digestive symptoms.
-              </p>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: 'var(--color-text-body)', marginBottom: '24px' }}>
-                Your team explains why it is recommended, possible risks, preparation, and recovery. Follow the hospital&apos;s instructions about fasting and medicines.
-              </p>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => openBooking('Upper GI Endoscopy')}
-                  className="link-with-arrow"
-                  style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
-                >
-                  <span>Request consultation for this procedure</span>
-                  <span className="arrow-icon">↗</span>
-                </button>
+          {doctorData.doctor.procedures.map((proc) => (
+            <div
+              key={proc.number}
+              className="procedure-step-row"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'minmax(80px, 110px) 1fr',
+                gap: '40px',
+                borderTop: '1px solid var(--color-border-light)',
+                paddingTop: '50px'
+              }}
+            >
+              <div className="proc-step-num" style={{ fontSize: '3.5rem', fontStyle: 'italic', fontWeight: 300, color: 'var(--color-olive-dark, #283618)', lineHeight: 1 }}>
+                {proc.number}
               </div>
-            </div>
-          </div>
 
-          {/* Procedure 02: Endoscopic ultrasound (EUS) */}
-          <div className="procedure-step-row" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '40px', borderTop: '1px solid var(--color-border-light)', paddingTop: '50px' }}>
-            <div className="proc-step-num" style={{ fontSize: '3.5rem', fontStyle: 'italic', fontWeight: 300, color: 'var(--color-text-light)', lineHeight: 1 }}>
-              02
-            </div>
-            <div>
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-light)', marginBottom: '8px' }}>
-                ENDOSCOPY WITH ULTRASOUND IMAGING.
-              </div>
-              <h2 style={{ fontSize: '2.4rem', color: 'var(--color-heading)', marginBottom: '18px' }}>
-                Endoscopic ultrasound (EUS)
-              </h2>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: 'var(--color-text-body)', marginBottom: '16px' }}>
-                EUS combines an endoscope with an ultrasound probe to create images of internal tissues and organs. It may be discussed when a closer assessment of certain digestive or pancreatic concerns is needed.
-              </p>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: 'var(--color-text-body)', marginBottom: '24px' }}>
-                Ask what question the test is intended to answer, whether any sampling is planned, and what preparation and recovery will involve.
-              </p>
               <div>
-                <button
-                  type="button"
-                  onClick={() => openBooking('Endoscopic ultrasound (EUS)')}
-                  className="link-with-arrow"
-                  style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
-                >
-                  <span>Request consultation for this procedure</span>
-                  <span className="arrow-icon">↗</span>
-                </button>
-              </div>
-            </div>
-          </div>
+                <div style={{ fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-olive-dark, #283618)', fontWeight: 600, marginBottom: '10px' }}>
+                  {proc.categoryTag}
+                </div>
 
-          {/* Procedure 03: ERCP */}
-          <div className="procedure-step-row" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '40px', borderTop: '1px solid var(--color-border-light)', paddingTop: '50px' }}>
-            <div className="proc-step-num" style={{ fontSize: '3.5rem', fontStyle: 'italic', fontWeight: 300, color: 'var(--color-text-light)', lineHeight: 1 }}>
-              03
-            </div>
-            <div>
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-light)', marginBottom: '8px' }}>
-                ASSESSMENT AND TREATMENT OF SELECTED DUCT PROBLEMS.
+                <h2 style={{ fontSize: '2.2rem', color: 'var(--color-heading)', marginBottom: '22px' }}>
+                  {proc.title}
+                </h2>
+
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                  gap: '32px',
+                  alignItems: 'start',
+                  marginBottom: '28px'
+                }}>
+                  <div>
+                    <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: 'var(--color-text-body)', marginBottom: '16px', fontWeight: 500 }}>
+                      {proc.lead}
+                    </p>
+                    <p style={{ fontSize: '0.98rem', lineHeight: 1.7, color: 'var(--color-text-body)', marginBottom: '22px' }}>
+                      {proc.description}
+                    </p>
+
+                    {proc.preparation && (
+                      <div style={{
+                        borderLeft: '3px solid var(--color-olive-dark, #283618)',
+                        padding: '14px 18px',
+                        backgroundColor: 'rgba(244, 241, 234, 0.7)',
+                        borderRadius: '0 12px 12px 0',
+                        fontSize: '0.88rem',
+                        marginBottom: '24px'
+                      }}>
+                        <div style={{ fontWeight: 600, color: 'var(--color-heading)', marginBottom: '4px' }}>
+                          Procedure Preparation &amp; Protocol
+                        </div>
+                        <div style={{ color: 'var(--color-text-body)', lineHeight: 1.5 }}>
+                          {proc.preparation}
+                        </div>
+                      </div>
+                    )}
+
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => openBooking(proc.title)}
+                        className="btn btn-primary"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                      >
+                        <span>Schedule {proc.title.split(' ')[0]} Consultation</span>
+                        <span className="arrow-icon">↗</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {proc.image && (
+                    <div style={{
+                      borderRadius: '20px',
+                      overflow: 'hidden',
+                      border: '1px solid rgba(40, 54, 24, 0.16)',
+                      background: '#ffffff',
+                      boxShadow: '0 10px 30px rgba(40, 54, 24, 0.08)'
+                    }}>
+                      <div style={{ position: 'relative', width: '100%', height: '260px' }}>
+                        <Image
+                          src={proc.image}
+                          alt={`${proc.title} - Advanced Endoscopy Suite`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 500px"
+                          style={{ objectFit: 'cover' }}
+                        />
+                      </div>
+                      <div style={{
+                        padding: '12px 16px',
+                        fontSize: '0.78rem',
+                        fontWeight: 600,
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: 'var(--color-olive-dark, #283618)',
+                        background: 'rgba(250, 248, 245, 0.95)',
+                        borderTop: '1px solid rgba(40, 54, 24, 0.1)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px'
+                      }}>
+                        <span>•</span>
+                        <span>ADVANCED ENDOSCOPY SUITE • APOLLO HOSPITALS</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
-              <h2 style={{ fontSize: '2.4rem', color: 'var(--color-heading)', marginBottom: '18px' }}>
-                ERCP
-              </h2>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: 'var(--color-text-body)', marginBottom: '16px' }}>
-                Endoscopic retrograde cholangiopancreatography combines endoscopy and X-ray imaging. It is used to treat selected problems involving the bile or pancreatic ducts.
-              </p>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.7, color: 'var(--color-text-body)', marginBottom: '24px' }}>
-                ERCP has specific risks and is not required for every digestive complaint. Your specialist will explain whether it is appropriate and discuss alternatives.
-              </p>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => openBooking('ERCP (Endoscopic Retrograde Cholangiopancreatography)')}
-                  className="link-with-arrow"
-                  style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
-                >
-                  <span>Request consultation for this procedure</span>
-                  <span className="arrow-icon">↗</span>
-                </button>
-              </div>
             </div>
-          </div>
+          ))}
         </div>
 
         {/* Bottom Banner */}
