@@ -30,7 +30,7 @@ export default function SiteFooter() {
             </Link>
 
             <div className="footer-brand-quote">
-              <div>Thoughtful care.</div>
+              <div className="quote-main">Thoughtful care.</div>
               <div className="quote-italic">From the inside out.</div>
             </div>
 
@@ -38,9 +38,9 @@ export default function SiteFooter() {
               href={doctorData.contact.verifiedInstagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-social-link link-with-arrow"
+              className="footer-social-pill link-with-arrow"
             >
-              <span>Instagram</span>
+              <span>Follow on Instagram</span>
               <span className="arrow-icon">↗</span>
             </a>
           </div>
@@ -65,7 +65,7 @@ export default function SiteFooter() {
                 <button
                   type="button"
                   onClick={() => openBooking('General Consultation')}
-                  style={{ textAlign: 'left', color: 'inherit', background: 'none', border: 'none', padding: 0, font: 'inherit', cursor: 'pointer' }}
+                  className="footer-link-btn"
                 >
                   Plan your appointment
                 </button>
@@ -77,7 +77,7 @@ export default function SiteFooter() {
           <div className="footer-nav-col">
             <h4 className="footer-col-title">Condition Guides</h4>
             <ul className="footer-links-list">
-              {(doctorData.conditions || []).map((c) => (
+              {(doctorData.doctor?.conditions || []).slice(0, 6).map((c) => (
                 <li key={c.slug}>
                   <Link href={`/conditions/${c.slug}`}>{c.title}</Link>
                 </li>
@@ -91,7 +91,7 @@ export default function SiteFooter() {
             <div className="contact-doctor-name">{doctorData.doctor.fullName}</div>
             <div className="contact-doctor-title">{doctorData.doctor.primaryTitle}</div>
 
-            <div className="contact-sub-label">Professional enquiries</div>
+            <div className="contact-sub-label">Professional enquiries &amp; Appointments</div>
             <div>
               <a
                 href={`tel:${doctorData.contact.phone.replace(/\s+/g, '')}`}
@@ -102,34 +102,22 @@ export default function SiteFooter() {
               </a>
             </div>
 
-            <div style={{ marginTop: '8px', marginBottom: '14px' }}>
+            <div style={{ marginTop: '10px', marginBottom: '16px' }}>
               <button
                 type="button"
                 onClick={() => openBooking('General Consultation')}
-                className="link-with-arrow"
-                style={{
-                  fontWeight: 600,
-                  color: 'var(--color-primary)',
-                  background: 'none',
-                  border: 'none',
-                  padding: 0,
-                  font: 'inherit',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px'
-                }}
+                className="footer-cta-btn"
               >
                 <span>Book a consultation</span>
                 <span className="arrow-icon">↗</span>
               </button>
             </div>
 
-            <div className="contact-note" style={{ fontSize: '0.8rem', lineHeight: '1.5', marginTop: '10px' }}>
-              <strong style={{ color: 'var(--color-heading)', display: 'block', marginBottom: '4px' }}>Consultation Timings:</strong>
-              <div>• <strong>Hospital OPD:</strong> Mon – Sat: 10:00 AM – 5:00 PM (Apollo Hospitals)</div>
-              <div>• <strong>Evening Clinic:</strong> Mon – Sat: 6:30 PM – 8:30 PM (Clinic Chamber)</div>
-              <div style={{ marginTop: '4px', color: 'var(--color-text-muted)' }}>Bhubaneswar, Odisha • Ph: +91 91246 60465</div>
+            <div className="contact-note-card">
+              <strong className="contact-timings-title">Consultation Timings:</strong>
+              <div className="timing-line">• <strong>Hospital OPD:</strong> Mon – Sat: 10:00 AM – 5:00 PM (Apollo Hospitals)</div>
+              <div className="timing-line">• <strong>Evening Clinic:</strong> Mon – Sat: 6:30 PM – 8:30 PM (Clinic Chamber)</div>
+              <div className="timing-location">Bhubaneswar, Odisha • Ph: +91 91246 60465</div>
             </div>
           </div>
         </div>
