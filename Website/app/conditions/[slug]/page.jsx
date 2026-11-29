@@ -12,10 +12,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const condition = (doctorData.doctor.conditions || []).find((c) => c.slug === params.slug);
   if (!condition) {
-    return { title: 'Condition Guide | Dr. Sushant Kumar Sethi' };
+    return { title: 'Condition Guide' };
   }
   return {
-    title: `${condition.title} | Dr. Sushant Kumar Sethi`,
+    title: condition.title,
     description: condition.shortDescription,
   };
 }

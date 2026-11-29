@@ -5,6 +5,13 @@ Options -Indexes
   RewriteEngine On
   RewriteBase /
 
+  # 301 Permanent Redirects for Updated Clinical Routes
+  RewriteRule ^conditions/chronic-constipation-motility/?$ /conditions/chronic-constipation [R=301,L]
+  RewriteRule ^conditions/inflammatory-bowel-disease/?$ /blog/ulcerative-colitis-and-ibd-care-guide [R=301,L]
+  RewriteRule ^blog/managing-irritable-bowel-syndrome/?$ /blog/irritable-bowel-syndrome-diet-lifestyle [R=301,L]
+  RewriteRule ^blog/pancreatitis-warning-signs-and-prevention/?$ /blog/acute-chronic-pancreatitis-management [R=301,L]
+  RewriteRule ^blog/colonoscopy-screening-preventing-colorectal-cancer/?$ /blog/colonoscopy-screening-guidelines-india [R=301,L]
+
   # Redirect HTTP to HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

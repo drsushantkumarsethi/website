@@ -1,36 +1,44 @@
 export const blogCategories = [
   'All Articles',
-  'Gut Health & GERD',
-  'Liver & Hepatology',
-  'Endoscopy & Procedures',
-  'Nutrition & Lifestyle',
-  'Pancreatic Health'
+  'Upper GI',
+  'Hepatology',
+  'Endoscopy',
+  'Lower GI & Screening',
+  'Functional GI',
+  'Pancreas',
+  'Biliary & ERCP',
+  'IBD Care'
 ];
+
+const defaultAuthor = {
+  name: 'Dr. Sushant Kumar Sethi',
+  title: 'Senior Consultant & Head of Academics, Department of Gastroenterology & Hepatology',
+  institution: 'Apollo Hospitals, Bhubaneswar',
+  qualifications: 'MBBS (SCB Cuttack), MD Medicine (SCB Cuttack), DNB Gastroenterology (Apollo New Delhi), Fellowship in EUS & ERCP (AIG Hyderabad)',
+  registrations: '13014/1997 (Orissa Council of Medical Registration) | 23911/DELHI/2000 (Delhi Medical Council)',
+  experience: '25+ Years Clinical Experience'
+};
 
 export const blogPosts = [
   {
     slug: 'understanding-gerd-and-acid-reflux',
-    title: 'Understanding Acid Reflux & GERD: When Daily Heartburn Demands Specialist Attention',
+    title: 'Understanding GERD & Acid Reflux: Causes, Symptoms & Clinical Evaluation',
     subtitle: 'Heartburn is common, but chronic gastroesophageal reflux disease can cause silent damage. Here is how we evaluate and treat it.',
-    excerpt: 'Frequent heartburn, nighttime acid regurgitation, or persistent throat clearing are signs that stomach acid is repeatedly irritating your esophagus. Discover evidence-based steps to protect your digestive lining.',
-    category: 'Gut Health & GERD',
-    tags: ['GERD', 'Acid Reflux', 'Endoscopy', 'Digestive Health'],
+    excerpt: 'How chronic acid reflux affects the esophageal lining, when endoscopy or pH testing is advised, and evidence-based treatment pathways.',
+    category: 'Upper GI',
+    tags: ['GERD', 'Acid Reflux', 'Endoscopy', 'Upper GI', 'Digestive Health'],
     readingTime: '5 min read',
     publishedAt: '12 November 2026',
-    updatedAt: '18 November 2026',
-    author: {
-      name: 'Dr. Sushant Kumar Sethi',
-      title: 'Senior Consultant, Gastroenterology, Hepatology, Therapeutic Endoscopy & Liver Transplantation',
-      qualifications: 'MBBS, MD (Medicine), DNB (Gastroenterology)',
-      experience: '25+ Years Experience'
-    },
-    coverImage: '/images/blog-gerd.jpg',
-    coverImageAlt: 'Clinical discussion and digestive consultation for acid reflux',
+    updatedAt: '30 November 2026',
+    author: defaultAuthor,
+    coverImage: '/images/medical/blog1-oesophagus-position.svg',
+    coverImageAlt: 'Medical diagram illustrating the anatomical position of the esophagus connecting the throat to the stomach',
+    coverImageCaption: 'Diagram showing the position of the esophagus relative to the stomach. Source: Cancer Research UK / Wikimedia Commons (CC BY-SA 4.0).',
     keyTakeaways: [
-      'Over-the-counter antacids provide quick temporary relief but do not address the underlying barrier incompetence.',
-      'Warning signs requiring urgent specialist evaluation include dysphagia (difficulty swallowing), unexplained weight loss, and recurrent vomiting.',
-      'Upper GI endoscopy is the gold-standard diagnostic tool to rule out Barrett’s esophagus and evaluate mucosal healing.',
-      'Lifestyle modifications such as sleeping with elevated head of bed and dining 3 hours before sleep significantly reduce nocturnal reflux episodes.'
+      'Over-the-counter antacids provide temporary symptom relief but do not repair underlying mucosal inflammation.',
+      'Upper GI endoscopy is the definitive visual test to evaluate esophagitis, rule out peptic strictures, and detect Barrett’s esophagus.',
+      'Ambulatory pH/impedance monitoring is recommended when reflux symptoms persist despite optimized acid suppression.',
+      'Key lifestyle modifications: dining 3 hours before sleep, reducing acidic/fatty triggers, and elevating the head of the bed.'
     ],
     sections: [
       {
@@ -41,30 +49,36 @@ export const blogPosts = [
         ]
       },
       {
-        heading: 'Recognizing Atypical and Warning Symptoms',
+        heading: 'How Acid Reflux Injures the Esophagus',
         paragraphs: [
-          'While retrosternal burning (heartburn) and sour regurgitation are classic, many patients present with atypical manifestations. These include a chronic morning cough, unexplained hoarseness, feeling of a lump in the throat (globus pharyngeus), and adult-onset asthma.',
-          'Certain symptoms—known as "red flags"—warrant immediate gastroenterology evaluation to prevent long-term complications such as peptic strictures or Barrett’s esophagus.'
+          'Repeated exposure to acidic gastric content compromises the mucosal barrier of the esophagus. Over time, chronic irritation can lead to erosive esophagitis, microscopic mucosal tears, and fibrous scarring that causes narrowing (peptic strictures).',
+          'In a subset of patients with chronic reflux, persistent irritation can cause the normal squamous cell lining of the lower esophagus to be replaced by specialized columnar intestinal-type epithelium—a condition known as Barrett’s esophagus, which requires structured endoscopic surveillance.'
+        ],
+        image: '/images/medical/blog1-oesophagus-layers.svg',
+        imageAlt: 'Diagram showing the mucosal and muscular layers of the esophagus',
+        imageCaption: 'Diagram showing the mucosal and muscular layers of the esophagus. Source: Cancer Research UK / Wikimedia Commons (CC BY-SA 4.0).'
+      },
+      {
+        heading: 'When Endoscopy Is Recommended',
+        paragraphs: [
+          'Upper GI endoscopy is the definitive visual examination to assess esophageal mucosal injury (esophagitis) and rule out complications such as Barrett\'s esophagus, while ambulatory pH/impedance monitoring may be advised when reflux symptoms persist despite a normal endoscopy.',
+          'During gastroscopy, a high-definition flexible video endoscope allows the gastroenterologist to directly visualize the gastroesophageal junction, assess hiatal hernias, and obtain targeted biopsies to confirm mucosal healing or screen for cellular dysplasia.'
+        ],
+        image: '/images/medical/blog1-barretts-endoscopy.jpg',
+        imageAlt: 'Real endoscopic photograph showing mucosal changes of Barrett\'s esophagus at the lower esophagus',
+        imageCaption: 'Real endoscopic photograph showing mucosal changes of Barrett\'s esophagus at the lower esophagus. Source: Samir / Wikimedia Commons.'
+      },
+      {
+        heading: 'Recognizing Warning Red Flags & Care Pathways',
+        paragraphs: [
+          'Certain symptoms—known as "red flags"—warrant immediate gastroenterology evaluation to prevent long-term complications.',
+          'Medical therapy centers on targeted acid suppression, predominantly with modern Proton Pump Inhibitors (PPIs) or Potassium-Competitive Acid Blockers (P-CABs), titrated to the lowest effective dose alongside foundational dietary and sleep hygiene adaptations.'
         ],
         callout: {
           type: 'warning',
           title: 'Specialist Red Flags',
-          text: 'If you experience food sticking in your chest, painful swallowing (odynophagia), vomiting blood or dark "coffee ground" material, or unintentional weight loss, do not delay clinical consultation.'
+          text: 'If you experience food sticking in your chest (dysphagia), painful swallowing (odynophagia), vomiting blood or dark material, or unintentional weight loss, seek prompt specialist consultation.'
         }
-      },
-      {
-        heading: 'Diagnostic Evaluation in Modern Gastroenterology',
-        paragraphs: [
-          'During an outpatient consultation, we evaluate your complete dietary patterns, medication history (including NSAIDs or calcium channel blockers), and symptom frequency.',
-          'When symptoms are persistent or accompanied by alarm features, Upper GI Endoscopy (Gastroscopy) provides definitive anatomical clarity. Performed under gentle, conscious sedation, high-definition video endoscopy allows direct visualization of the esophageal mucosa, grading of reflux esophagitis, and biopsies if microscopic assessment is warranted.'
-        ]
-      },
-      {
-        heading: 'Comprehensive Care: From Diet to Medical Management',
-        paragraphs: [
-          'Medical therapy centers on targeted acid suppression, predominantly with modern Proton Pump Inhibitors (PPIs) or Potassium-Competitive Acid Blockers (P-CABs), titrated to the lowest effective dose.',
-          'Crucially, medications work best alongside foundational lifestyle adaptations: avoiding lying down within three hours of dinner, reducing dietary triggers like carbonated beverages and ultra-processed fats, and elevating the head of your bed by 6 to 8 inches.'
-        ]
       }
     ],
     faqs: [
@@ -80,319 +94,500 @@ export const blogPosts = [
   },
   {
     slug: 'fatty-liver-disease-stages-and-reversal',
-    title: 'Fatty Liver Disease (MASLD): Stages, Prevention, and How Early Intervention Reverses Damage',
-    subtitle: 'Non-alcoholic fatty liver is now the most common chronic liver condition globally. The good news: the liver has an extraordinary capacity to heal when caught early.',
-    excerpt: 'An ultrasound finding of "fatty liver" should never be ignored as incidental. Learn how Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD) progresses and the precise medical roadmap to reverse it.',
-    category: 'Liver & Hepatology',
-    tags: ['Fatty Liver', 'MASLD', 'Hepatology', 'Liver Health', 'Metabolism'],
+    title: 'Fatty Liver Disease (MASLD): Stages, Evaluation & Early Lifestyle Management',
+    subtitle: 'Steatotic liver disease is now the leading chronic liver condition globally. Early recognition and metabolic intervention are crucial for long-term health.',
+    excerpt: 'Understanding steatosis, MASH, FibroScan liver stiffness scoring, and realistic metabolic steps to protect long-term liver health.',
+    category: 'Hepatology',
+    tags: ['Fatty Liver', 'MASLD', 'Hepatology', 'FibroScan', 'Liver Health'],
     readingTime: '6 min read',
     publishedAt: '05 November 2026',
-    updatedAt: '15 November 2026',
-    author: {
-      name: 'Dr. Sushant Kumar Sethi',
-      title: 'Senior Consultant, Gastroenterology, Hepatology, Therapeutic Endoscopy & Liver Transplantation',
-      qualifications: 'MBBS, MD (Medicine), DNB (Gastroenterology)',
-      experience: '25+ Years Experience'
-    },
-    coverImage: '/images/blog-liver.jpg',
-    coverImageAlt: 'Nutritious metabolic diet and clinical liver health guidance',
+    updatedAt: '30 November 2026',
+    author: defaultAuthor,
+    coverImage: '/images/medical/blog2-liver-stages-niddk.gif',
+    coverImageAlt: 'Medical illustration comparing a healthy liver with fatty liver, fibrotic liver, and cirrhotic liver stages',
+    coverImageCaption: 'Progression of liver disease from healthy liver to steatosis, fibrosis, and cirrhosis. Source: NIDDK / NIH via Wikimedia Commons (Public Domain).',
     keyTakeaways: [
-      'Simple steatosis (fat accumulation) is completely reversible with structured weight loss and insulin sensitivity improvements.',
-      'Left unmanaged, fatty liver can progress to MASH (steatohepatitis with inflammation), progressive fibrosis, and cirrhosis.',
-      'Non-invasive liver stiffness assessment (FibroScan / elastography) allows accurate staging without a surgical biopsy in the majority of patients.',
-      'A 7% to 10% reduction in total body weight is clinically shown to reverse liver inflammation and even early stage fibrosis.'
+      'Fatty liver disease often improves significantly—and in many early-stage cases can reverse—with sustained weight management and metabolic control.',
+      'Metabolic dysfunction-associated steatotic liver disease (MASLD) frequently coexists with insulin resistance, obesity, dyslipidemia, and hypertension.',
+      'Non-invasive liver elastography (FibroScan) accurately quantifies both hepatic fat accumulation (CAP score) and liver stiffness (fibrosis stage).',
+      'Gradual, sustainable weight reduction of 7–10% of total body weight is the most effective intervention to reduce liver inflammation and fibrosis.'
     ],
     sections: [
       {
-        heading: 'Why "Incidental" Fatty Liver Matters',
+        heading: 'From Healthy Liver to Cirrhosis: The Spectrum of MASLD',
         paragraphs: [
-          'Many patients discover they have a fatty liver purely by chance during a routine health check ultrasound. Because the liver parenchyma does not have sensory pain nerves, significant fat accumulation and even early inflammation cause zero symptoms.',
-          'Recently reclassified by international hepatology consensus as Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD), this condition is closely tied to insulin resistance, abdominal visceral fat, dyslipidemia, and elevated blood pressure.'
+          'Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD)—formerly termed NAFLD—is a progressive spectrum beginning with simple steatosis (fat accumulation inside liver cells) and potentially advancing to Metabolic Dysfunction-Associated Steatohepatitis (MASH), characterized by cellular ballooning, inflammation, and progressive scarring.',
+          'Because the liver possesses no pain receptors within its parenchyma, fatty liver disease is notoriously silent. The majority of individuals experience no overt symptoms until substantial fibrosis or complications have developed.'
         ]
       },
       {
-        heading: 'The Spectrum of Liver Steatosis',
+        heading: 'Understanding Steatosis at the Cellular Level',
         paragraphs: [
-          'Understanding your precise stage is crucial for tailoring the clinical approach:',
-          '1. Simple Steatosis: Fat droplets comprise more than 5% of hepatocytes. Cellular inflammation is minimal, and the condition is entirely reversible.',
-          '2. Metabolic Dysfunction-Associated Steatohepatitis (MASH): Fat accumulation triggers chronic oxidative stress, cellular ballooning, and inflammation.',
-          '3. Progressive Fibrosis: Sustained inflammation leads to scar tissue deposition within the hepatic architecture.',
-          '4. Advanced Cirrhosis: Widespread architectural distortion that impairs liver synthetic and detoxification functions.'
+          'Under the microscope, steatosis is characterized by triglycerides accumulating within vacuoles inside hepatocytes, displacing the nucleus toward the periphery.',
+          'When fat accumulation is accompanied by lipotoxicity and oxidative stress, liver cells undergo chronic injury. Early-stage steatosis often improves significantly—and in many early-stage cases can reverse—with sustained weight management and metabolic control.'
         ],
-        callout: {
-          type: 'info',
-          title: 'The Silent Organ',
-          text: 'Normal liver function tests (ALT/AST) do NOT rule out significant liver fibrosis. Comprehensive staging with non-invasive elastography (FibroScan) or serum biomarker scores (FIB-4) provides the accurate clinical picture.'
-        }
+        image: '/images/medical/blog2-nafld-histology-nih.jpg',
+        imageAlt: 'Microscopic liver tissue showing excess fat droplets inside hepatocytes in steatotic liver disease',
+        imageCaption: 'Microscopic liver tissue showing excess fat droplets (white spaces) inside hepatocytes in steatotic liver disease. Credit: Dr. David Kleiner, NCI / NIH (Public Domain).'
       },
       {
-        heading: 'Evidence-Based Protocol for Liver Reversal',
+        heading: 'Non-Invasive Liver Staging with FibroScan',
         paragraphs: [
-          'The human liver possesses exceptional regenerative capacity. Our clinical approach focuses on targeted lifestyle interventions combined with cardiovascular and metabolic risk management.',
-          'A dietary pattern rooted in the Mediterranean approach—rich in monounsaturated fats (extra virgin olive oil), omega-3 fatty acids, leafy greens, and legumes, while drastically eliminating high-fructose corn syrups and refined carbohydrates—consistently achieves steatosis reduction.',
-          'Moderate aerobic activity paired with resistance training enhances muscle glucose uptake, directly reducing the flux of free fatty acids delivered to the liver.'
+          'Historically, liver biopsy was required to differentiate simple fatty liver from advanced fibrosis. Today, transient elastography (FibroScan) provides an accurate, painless, non-invasive assessment within 10 minutes.',
+          'FibroScan measures two critical parameters: the Controlled Attenuation Parameter (CAP score) in dB/m to grade liver steatosis, and Liver Stiffness Measurement (LSM) in kilopascals (kPa) to stage liver fibrosis (F0 to F4).'
+        ],
+        image: '/images/medical/blog2-fibroscan-device.jpg',
+        imageAlt: 'Transient elastography (FibroScan) system used for non-invasive liver stiffness and steatosis assessment',
+        imageCaption: 'Transient elastography (FibroScan) system used for non-invasive liver stiffness and steatosis assessment. Source: Communication Echosens / Wikimedia Commons (CC BY-SA 4.0).'
+      },
+      {
+        heading: 'Evidence-Based Lifestyle & Metabolic Care',
+        paragraphs: [
+          'Management of MASLD requires a multidisciplinary approach focusing on metabolic health. A Mediterranean-style diet emphasizing vegetables, legumes, whole grains, nuts, and healthy fats while strictly eliminating sugar-sweetened beverages and refined carbohydrates is recommended.',
+          'Targeting at least 150 to 300 minutes of moderate-intensity aerobic exercise per week improves hepatic insulin sensitivity independently of weight loss.'
         ]
       }
     ],
     faqs: [
       {
-        question: 'Can fatty liver disease be cured completely?',
-        answer: 'In stages of simple steatosis and early MASH, achieving a 7-10% weight loss and optimizing glycemic control can completely resolve hepatic fat accumulation and eliminate inflammatory ballooning.'
+        question: 'Can fatty liver disease be reversed completely?',
+        answer: 'In early to moderate stages (simple steatosis and early MASH), fatty liver disease often improves significantly—and in many cases reverses completely—with sustained weight reduction (7–10%), dietary modification, and control of blood sugar and cholesterol.'
       },
       {
-        question: 'Do I need regular scans if I have grade 1 fatty liver?',
-        answer: 'Yes, an annual or biennial hepatology assessment is recommended to ensure the condition remains stable and has not developed progressive inflammatory markers.'
+        question: 'Do I need medication for fatty liver?',
+        answer: 'Medications are considered for patients with confirmed steatohepatitis (MASH) or significant fibrosis, or to optimize underlying diabetes, lipids, and hypertension under specialist guidance.'
       }
     ]
   },
   {
     slug: 'what-to-expect-during-upper-gi-endoscopy',
-    title: 'Upper GI Endoscopy Demystified: Safe, Painless, and Vital for Early Detection',
-    subtitle: 'Fear of endoscopy is common, but modern diagnostic procedures are gentle, fast, and performed with complete patient comfort.',
-    excerpt: 'Wondering what happens before, during, and after an upper GI endoscopy? From throat spray to mild conscious sedation, here is your comprehensive, reassuring guide to the procedure.',
-    category: 'Endoscopy & Procedures',
-    tags: ['Endoscopy', 'Gastroscopy', 'Procedures', 'Diagnostics'],
+    title: 'Upper GI Endoscopy (Gastroscopy): What to Expect Before, During, and After',
+    subtitle: 'A comprehensive clinical overview of preparation, procedure steps, diagnostic biopsy, and balanced risk awareness.',
+    excerpt: 'A step-by-step clinical guide to fasting preparation, throat anesthesia, optional sedation, biopsy sampling, and potential procedure risks.',
+    category: 'Endoscopy',
+    tags: ['Endoscopy', 'Gastroscopy', 'Diagnostic', 'Biopsy', 'Digestive Health'],
     readingTime: '5 min read',
     publishedAt: '28 October 2026',
-    updatedAt: '10 November 2026',
-    author: {
-      name: 'Dr. Sushant Kumar Sethi',
-      title: 'Senior Consultant, Gastroenterology, Hepatology, Therapeutic Endoscopy & Liver Transplantation',
-      qualifications: 'MBBS, MD (Medicine), DNB (Gastroenterology)',
-      experience: '25+ Years Experience'
-    },
-    coverImage: '/images/blog-endoscopy.jpg',
-    coverImageAlt: 'Modern high-definition endoscopic procedure suite',
+    updatedAt: '30 November 2026',
+    author: defaultAuthor,
+    coverImage: '/images/medical/blog3-upper-gi-endoscopy.svg',
+    coverImageAlt: 'Medical diagram showing a flexible upper GI endoscope passing through the esophagus into the stomach',
+    coverImageCaption: 'Diagram of an Upper GI Endoscopy (Gastroscopy) examination. Source: Cancer Research UK / Wikimedia Commons (CC BY-SA 4.0).',
     keyTakeaways: [
-      'A diagnostic upper endoscopy takes only 8 to 12 minutes to perform in our specialized endoscopy suite.',
-      'Conscious sedation and local lidocaine throat spray ensure the patient feels relaxed, comfortable, and pain-free.',
-      'It enables high-resolution mucosal inspection, painless micro-biopsies for H. pylori, and immediate photographic documentation.',
-      'Most patients resume normal light meals and activities within a few hours following recovery.'
+      'Upper GI endoscopy directly examines the esophagus, stomach lining, and first part of the small intestine (duodenum).',
+      'Strict fasting (nil by mouth for 6 to 8 hours) is essential for clear mucosal visibility and patient safety.',
+      'The examination is routinely performed with local throat spray and optional conscious sedation, typically taking 8 to 15 minutes.',
+      'Small pinch biopsies can be taken painlessly during the test to detect H. pylori infection, celiac disease, or cellular changes.'
     ],
     sections: [
       {
-        heading: 'What is Upper Gastrointestinal Endoscopy?',
+        heading: 'What Is an Upper GI Endoscopy (Gastroscopy)?',
         paragraphs: [
-          'An Upper Gastrointestinal Endoscopy (also called an Esophagogastroduodenoscopy or EGD) is an examination that allows the gastroenterologist to directly visualize the inside lining of your esophagus, stomach, and duodenum (the first part of your small intestine).',
-          'It utilizes a thin, flexible tube called an endoscope, equipped with a high-definition digital camera and fiber-optic illumination. Specialized narrow-band imaging (NBI) allows microvascular assessment of mucosal tissues for early cancer screening.'
+          'An Upper Gastrointestinal Endoscopy (also known as an esophagogastroduodenoscopy or EGD) is an outpatient diagnostic procedure that allows a specialist gastroenterologist to directly visualize the mucosal lining of the upper digestive tract.',
+          'Using a slender, flexible tube fitted with a high-definition video camera and LED illumination, the clinician guides the scope through the mouth, throat, esophagus, stomach, and into the duodenum.'
         ]
       },
       {
-        heading: 'Preparation: Clear and Simple Steps',
+        heading: 'What the Gastroenterologist Examines',
         paragraphs: [
-          'Proper preparation ensures high-clarity visualization and safe execution:',
-          '• Fasting: You must refrain from solid foods for at least 6 to 8 hours before the procedure, and stop clear liquids 2 to 3 hours prior.',
-          '• Medications: Tell our clinical team about blood thinners (anticoagulants), diabetes medications, or NSAIDs. We provide clear, personalized instructions on whether to pause or adjust dosages.',
-          '• Escort: Because mild conscious sedation may be administered, arrange for a companion to accompany you home.'
-        ]
-      },
-      {
-        heading: 'During the Procedure: Step-by-Step',
-        paragraphs: [
-          'When you enter our dedicated endoscopy suite, our specialized nursing team will position you comfortably on your left side. A local anesthetic spray is gently applied to numb the back of the throat, eliminating gag reflexes.',
-          'A soft mouthguard is placed between your teeth to protect them and guide the instrument. If sedation is chosen, a gentle intravenous medication is administered that induces a pleasant, drowsy state.',
-          'Dr. Sethi carefully advances the endoscope through the upper tract. The procedure does not impede breathing in any way, as the airway remains completely open and untouched throughout.'
+          'During the examination, the physician systematically inspects the entire mucosal surface: evaluating the esophageal lining for acid erosion or strictures, examining the gastric fundus, body, and antrum for gastritis or ulcers, and inspecting the duodenal bulb and second part of the duodenum.',
+          'Specialized optical imaging filters (such as Narrow Band Imaging) highlight subtle vascular patterns, aiding in the early detection of precancerous dysplastic lesions.'
         ],
-        callout: {
-          type: 'info',
-          title: 'Comfort Guarantee',
-          text: 'Patients are often surprised by how effortless and brief the experience is. Many do not recall the scope being in place at all thanks to modern sedation protocols.'
-        }
+        image: '/images/medical/blog3-stomach-parts-cruk.svg',
+        imageAlt: 'Anatomical regions of the stomach examined during upper GI endoscopy',
+        imageCaption: 'Anatomical regions of the stomach examined during upper GI endoscopy. Source: Cancer Research UK / Wikimedia Commons (CC BY-SA 4.0).'
+      },
+      {
+        heading: 'Mucosal Biopsies & H. pylori Testing',
+        paragraphs: [
+          'If abnormal tissue, inflammation, or ulcers are detected, tiny biopsy forceps are passed through the instrument channel to sample minute tissue fragments. Because the inner lining of the digestive tract lacks somatic pain fibers, taking biopsies is painless.',
+          'Biopsies are sent for microscopic histology and Rapid Urease Testing to check for Helicobacter pylori bacteria, evaluate celiac disease enteropathy, or assess Barrett’s esophagus.'
+        ],
+        image: '/images/medical/blog3-endoscopic-biopsy.jpg',
+        imageAlt: 'Endoscopic view illustrating systematic mucosal biopsy sampling in the lower esophagus',
+        imageCaption: 'Endoscopic view illustrating systematic mucosal biopsy sampling in the lower esophagus. Source: Samir / Wikimedia Commons (CC BY-SA 4.0).'
+      },
+      {
+        heading: 'Potential Discomforts & Risks to Discuss With Your Doctor',
+        paragraphs: [
+          'While upper GI endoscopy is a routine and safe day-care procedure, all medical investigations carry standard considerations that patients should discuss before providing informed consent.',
+          'Common temporary discomforts include a mild sore throat for 24 hours, a feeling of abdominal bloating or fullness from air insufflation, and transient drowsiness if conscious sedation is administered (requiring an adult attendant to accompany you home).',
+          'Uncommon and rare complications include minor bleeding at the biopsy site (which almost always stops spontaneously), allergic reactions to sedative medications, aspiration of gastric fluid, or very rarely, a small tear (perforation) in the esophageal or gastric wall.'
+        ]
       }
     ],
     faqs: [
       {
-        question: 'Will I gag or choke during the endoscopy?',
-        answer: 'No. The local throat numbing spray significantly suppresses the gag reflex, and the endoscope travels down the esophagus, leaving the windpipe completely open for natural breathing.'
+        question: 'How long do I need to fast before endoscopy?',
+        answer: 'You must maintain complete fasting (no solid food or milk) for at least 6 to 8 hours prior to the procedure. Clear sips of water may be permitted up to 2 hours before examination unless instructed otherwise.'
       },
       {
-        question: 'How soon will I get my results?',
-        answer: 'Immediate visual findings are explained to you and your accompanying family member before you leave the clinic. If biopsies were collected (e.g., for H. pylori or histopathology), laboratory reports are available within 2 to 4 working days.'
+        question: 'Will I gag during the procedure?',
+        answer: 'A local anesthetic throat spray significantly numbs the gag reflex. Patients who choose gentle conscious sedation typically rest comfortably throughout the test.'
       }
     ]
   },
   {
-    slug: 'managing-irritable-bowel-syndrome',
-    title: 'Navigating Irritable Bowel Syndrome: The Gut-Brain Axis and Sustainable Relief',
-    subtitle: 'IBS is not in your head—it is a recognized disorder of gut-brain interaction. Discover holistic, clinically proven pathways to calm your digestive tract.',
-    excerpt: 'Bloating, irregular bowel habits, and abdominal cramps can disrupt your daily quality of life. Learn how gastroenterologists identify IBS subtypes and establish lasting symptom control.',
-    category: 'Gut Health & GERD',
-    tags: ['IBS', 'Gut-Brain Axis', 'Bloating', 'Microbiome', 'Nutrition'],
+    slug: 'colonoscopy-screening-guidelines-india',
+    title: 'Colonoscopy Screening in India: When to Get Tested, Preparation & Polyp Prevention',
+    subtitle: 'Who needs a colonoscopy, split-dose bowel cleansing protocols, polyp removal, and procedure safety considerations.',
+    excerpt: 'Who needs a screening or diagnostic colonoscopy, split-dose bowel preparation tips, polyp detection, and safety considerations.',
+    category: 'Lower GI & Screening',
+    tags: ['Colonoscopy', 'Colorectal Screening', 'Polyp Prevention', 'Lower GI', 'Endoscopy'],
     readingTime: '6 min read',
-    publishedAt: '20 October 2026',
-    updatedAt: '02 November 2026',
-    author: {
-      name: 'Dr. Sushant Kumar Sethi',
-      title: 'Senior Consultant, Gastroenterology, Hepatology, Therapeutic Endoscopy & Liver Transplantation',
-      qualifications: 'MBBS, MD (Medicine), DNB (Gastroenterology)',
-      experience: '25+ Years Experience'
-    },
-    coverImage: '/images/blog-ibs.jpg',
-    coverImageAlt: 'Mind-body wellness, gut health, and nutritional guidance',
+    publishedAt: '20 November 2026',
+    updatedAt: '30 November 2026',
+    author: defaultAuthor,
+    coverImage: '/images/medical/blog4-colonoscopy-cruk.svg',
+    coverImageAlt: 'Medical diagram showing a flexible colonoscope examining the entire length of the large intestine',
+    coverImageCaption: 'Diagram of a diagnostic and screening colonoscopy examination. Source: Cancer Research UK / Wikimedia Commons (CC BY-SA 4.0).',
     keyTakeaways: [
-      'Irritable Bowel Syndrome (IBS) is classified into IBS-C (constipation predominant), IBS-D (diarrhea predominant), and IBS-M (mixed pattern).',
-      'The bidirectional communication along the gut-brain axis explains why stress, sleep deprivation, and visceral hypersensitivity trigger intestinal motility spasms.',
-      'A structured, 3-phase low-FODMAP dietary approach guides symptom remission while preserving long-term microbiome diversity.',
-      'Specialized neuromodulators, targeted antispasmodics, and gut-directed therapies provide profound relief for treatment-resistant cramps.'
+      'Colonoscopy is the gold standard for inspecting the large intestine, terminal ileum, and detecting precancerous polyps.',
+      'Average-risk adults should discuss screening beginning at age 45–50, or earlier if family history of colorectal cancer exists.',
+      'Split-dose oral bowel preparation produces superior mucosal cleansing and significantly enhances polyp detection rates.',
+      'Most small polyps can be safely and painlessly removed during the same procedure (polypectomy).'
     ],
     sections: [
       {
-        heading: 'Understanding Disorders of Gut-Brain Interaction (DGBI)',
+        heading: 'Why Colonoscopy Matters for Digestive & Colon Health',
         paragraphs: [
-          'For decades, patients suffering from chronic abdominal pain and altered bowel habits were told that "nothing is physically wrong" after standard blood and imaging tests returned normal. Today, neuroscience and gastroenterology have validated IBS as a disorder of gut-brain communication.',
-          'Your enteric nervous system—often called the "second brain"—contains hundreds of millions of neurons lining your gastrointestinal tract. In IBS patients, visceral hypersensitivity means the nerves in the intestinal wall overreact to normal digestive gas and peristaltic contractions, sending magnified pain signals to the brain.'
+          'Colonoscopy is a direct visual examination of the entire large intestine (rectum, sigmoid, descending, transverse, ascending colon, and cecum) using a thin, flexible high-definition video scope.',
+          'In India, shifting dietary patterns, sedentary lifestyles, and delayed evaluation of rectal bleeding have made early colon evaluation increasingly important—not only for diagnosing colitis or bleeding sources, but also for identifying and removing precancerous polyps before they progress.'
         ]
       },
       {
-        heading: 'Ruling Out Organic Pathologies First',
+        heading: 'When Should You Consider a Colonoscopy?',
         paragraphs: [
-          'Before formalizing an IBS diagnosis using the validated Rome IV clinical criteria, an experienced gastroenterologist rules out organic conditions that mimic IBS:',
-          '• Celiac disease (via tissue transglutaminase tTG-IgA testing)',
-          '• Inflammatory Bowel Disease (Crohn’s disease or Ulcerative Colitis, evaluated via fecal calprotectin and colonoscopy)',
-          '• Small Intestinal Bacterial Overgrowth (SIBO)',
-          '• Microscopic colitis or thyroid dysfunction.'
+          'A gastroenterologist may recommend colonoscopy either for preventive screening or to investigate active symptoms.',
+          'Preventive Screening: Average-risk adults are generally advised to discuss colorectal screening starting at age 45–50, or earlier (often age 40, or 10 years prior to the youngest affected first-degree relative) if there is a family history of colorectal cancer or advanced polyps.',
+          'Diagnostic Evaluation (Do Not Delay Regardless of Age): Persistent or unexplained blood in the stool (bright red or dark maroon); unexplained iron-deficiency anemia; persistent change in bowel habits lasting more than 4–6 weeks; chronic diarrhea, suspected Inflammatory Bowel Disease (IBD), or unexplained weight loss; abnormal findings on a CT scan or positive stool occult blood (FIT) test.'
         ]
       },
       {
-        heading: 'The 3-Pillar Treatment Framework',
+        heading: 'Identifying and Removing Polyps Early',
         paragraphs: [
-          'Lasting management is achieved by combining three clinical pillars:',
-          '1. Dietary Optimization: A supervised, temporary Low-FODMAP diet identifies specific carbohydrate culprits (fructose, fructans, galacto-oligosaccharides) without unnecessary long-term nutritional restriction.',
-          '2. Pharmacotherapy: Targeted motility agents, soluble psyllium fiber, peripherally acting mu-opioid receptor modulators, or low-dose neuromodulators to re-calibrate nerve signaling.',
-          '3. Stress Modulation: Incorporating diaphragmatic breathing, consistent sleep hygiene, and gut-directed mindfulness to calm heightened sympathetic tone.'
+          'Most colorectal cancers develop slowly over several years from small mucosal growths called adenomatous polyps.',
+          'During a colonoscopy, if a polyp is identified, it can often be removed during the same sitting (polypectomy) using snare cautery and sent for microscopic pathology analysis to confirm complete excision.'
+        ],
+        image: '/images/medical/blog4-colonic-polyp.jpg',
+        imageAlt: 'Real colonoscopic photograph of a colonic polyp detected during examination',
+        imageCaption: 'Real colonoscopic photograph of a benign-appearing colonic polyp detected during examination. Source: Wikimedia Commons.'
+      },
+      {
+        heading: 'Endoscopic Resection & Mucosal Preservation',
+        paragraphs: [
+          'Advanced endoscopic techniques allow localized resection of flat or sessile lesions without requiring external abdominal surgery.',
+          'Periodic surveillance colonoscopy is scheduled based on the number, size, and histology of removed polyps.'
+        ],
+        image: '/images/medical/blog4-bowel-local-resection.svg',
+        imageAlt: 'Diagram illustrating localized removal of an early-stage mucosal lesion in the bowel',
+        imageCaption: 'Diagram illustrating localized removal of an early-stage mucosal lesion in the bowel. Source: Cancer Research UK / Wikimedia Commons (CC BY-SA 4.0).'
+      },
+      {
+        heading: 'How to Prepare for a Colonoscopy & Potential Risks',
+        paragraphs: [
+          'Preparation requires following a low-residue diet for 1 to 2 days prior (avoiding seeds, nuts, raw salads, and heavy fibrous skins) and completing a prescribed split-dose polyethylene glycol (PEG) cleansing solution.',
+          'Diagnostic colonoscopy is routinely performed as a day-care procedure under mild conscious sedation. Common temporary effects include mild abdominal bloating or gas cramping. Rare risks include post-polypectomy bleeding, adverse reaction to sedation, or bowel wall perforation.'
         ]
       }
     ],
     faqs: [
       {
-        question: 'Does having IBS increase my risk of colon cancer?',
-        answer: 'No. IBS is a functional motility and sensory disorder; it does not cause inflammation, ulceration, or tissue dysplasia, and it does not increase cancer risks.'
+        question: 'How long does a colonoscopy take?',
+        answer: 'The examination typically takes 20 to 40 minutes, with additional recovery time if conscious sedation is used.'
       },
       {
-        question: 'Can probiotics cure IBS?',
-        answer: 'Specific validated probiotic strains may reduce bloating and improve stool consistency for some individuals, but probiotics alone rarely resolve severe IBS without comprehensive dietary and neuromodulatory management.'
+        question: 'Can I resume normal food the same day?',
+        answer: 'Most patients start with light liquids and soft meals after recovery, unless a large polyp was removed and specific dietary precautions are advised.'
       }
     ]
   },
   {
-    slug: 'pancreatitis-warning-signs-and-prevention',
-    title: 'Pancreatitis Warning Signs: Understanding Acute Flare-Ups and Chronic Management',
-    subtitle: 'The pancreas plays an indispensable role in digestion and blood sugar regulation. Here is how to recognize pancreatitis early.',
-    excerpt: 'Severe, radiating upper abdominal pain that intensifies after meals requires urgent specialist evaluation. Explore common triggers—from gallstones to metabolic factors—and prevention strategies.',
-    category: 'Pancreatic Health',
-    tags: ['Pancreatitis', 'Gallstones', 'ERCP', 'EUS', 'Pancreatic Health'],
-    readingTime: '5 min read',
-    publishedAt: '14 October 2026',
-    updatedAt: '25 October 2026',
-    author: {
-      name: 'Dr. Sushant Kumar Sethi',
-      title: 'Senior Consultant, Gastroenterology, Hepatology, Therapeutic Endoscopy & Liver Transplantation',
-      qualifications: 'MBBS, MD (Medicine), DNB (Gastroenterology)',
-      experience: '25+ Years Experience'
-    },
-    coverImage: '/images/blog-pancreas.jpg',
-    coverImageAlt: 'Clinical imaging and diagnostic analysis for pancreatic health',
+    slug: 'irritable-bowel-syndrome-diet-lifestyle',
+    title: 'Irritable Bowel Syndrome (IBS): Gut-Brain Axis, Indian Diet Adjustments & Long-Term Care',
+    subtitle: 'Practical guidance on IBS subtypes, adapting low-FODMAP principles for Indian meals, stress modulation, and red-flag symptoms.',
+    excerpt: 'Practical guidance on IBS subtypes, adapting low-FODMAP principles for Indian meals, stress modulation, and red-flag symptoms that require testing.',
+    category: 'Functional GI',
+    tags: ['IBS', 'Gut-Brain Axis', 'Diet', 'FODMAP', 'Functional GI'],
+    readingTime: '6 min read',
+    publishedAt: '15 November 2026',
+    updatedAt: '30 November 2026',
+    author: defaultAuthor,
+    coverImage: '/images/medical/blog5-adult-digestive-system.png',
+    coverImageAlt: 'Anatomical illustration of the complete adult gastrointestinal tract from esophagus to rectum',
+    coverImageCaption: 'Overview of the adult human digestive tract. Source: BruceBlaus / Wikimedia Commons (CC BY-SA 4.0).',
     keyTakeaways: [
-      'Acute pancreatitis presents with sudden, intense epigastric pain that frequently radiates straight through to the back.',
-      'Gallstones migrating into the common bile duct are the single leading cause of acute pancreatitis worldwide.',
-      'Endoscopic Retrograde Cholangiopancreatography (ERCP) and Endoscopic Ultrasound (EUS) allow precise stone extraction and ductal decompression.',
-      'Chronic pancreatitis requires pancreatic enzyme replacement therapy (PERT) to maintain adequate nutrient absorption and prevent malnourishment.'
+      'IBS is a common disorder of gut-brain interaction, classified into IBS-D, IBS-C, and IBS-M subtypes.',
+      'Visceral hypersensitivity causes normal intestinal gas or contractions to register as sharp pain or urgency.',
+      'Tailoring low-FODMAP principles for traditional Indian meals helps identify personal food triggers without nutritional deficiency.',
+      'Always consult a gastroenterologist to exclude red-flag organic pathology (such as bleeding, fever, or weight loss).'
     ],
     sections: [
       {
-        heading: 'The Dual Function of the Pancreas',
+        heading: 'What Is Irritable Bowel Syndrome (IBS)?',
         paragraphs: [
-          'Nestled deep behind the stomach, the pancreas is a dual-function powerhouse. Its exocrine function produces vital digestive enzymes (amylase, lipase, and proteases) that break down fats, starches, and proteins. Its endocrine function secretes insulin and glucagon directly into the bloodstream to regulate blood glucose.',
-          'When these powerful digestive enzymes become prematurely activated inside the delicate pancreatic parenchyma, they cause rapid autodigestion and acute inflammation—the hallmark of pancreatitis.'
+          'Irritable Bowel Syndrome (IBS) is a common disorder of gut-brain interaction characterized by recurrent abdominal pain or cramping linked to changes in bowel frequency or stool form.',
+          'Unlike Inflammatory Bowel Disease (IBD), IBS does not cause visible ulceration or structural damage to the intestinal lining, yet it can significantly affect daily comfort, work productivity, and sleep. Clinicians classify IBS into subtypes based on predominant stool patterns: IBS-D (Diarrhea-predominant), IBS-C (Constipation-predominant), and IBS-M (Mixed alternating constipation and diarrhea).'
         ]
       },
       {
-        heading: 'Recognizing Acute vs. Chronic Pancreatitis',
+        heading: 'The Gut-Brain Axis: Why Stress & Diet Interact',
         paragraphs: [
-          'Acute Pancreatitis strikes suddenly. Patients describe a severe, stabbing pain in the upper abdomen that worsens when lying flat and eases slightly when leaning forward. Nausea, persistent vomiting, fever, and a rapid pulse commonly accompany the episode.',
-          'Chronic Pancreatitis develops over years of repeated inflammation, resulting in permanent structural scarring, ductal calcifications, persistent dull pain, oily loose stools (steatorrhea), and secondary diabetes.'
+          'The digestive tract contains an intricate network of nerves (the enteric nervous system) that communicates continuously with the brain.',
+          'In people with IBS, heightened visceral sensitivity means normal intestinal gas or contractions can register as sharp pain or urgency. Prior gastrointestinal infections ("post-infectious IBS"), microbiome shifts, poor sleep, and psychological stress can amplify these signals.'
+        ],
+        image: '/images/medical/blog5-ibs-gut-brain-factors.jpg',
+        imageAlt: 'Scientific diagram of central nervous system (CNS), enteric nervous system (ENS), microbiota, and dietary factors in IBS',
+        imageCaption: 'Scientific diagram of central nervous system (CNS), enteric nervous system (ENS), microbiota, and dietary factors in IBS. Source: Henstrom & D\'Amato / PMC4752571 via Wikimedia Commons (CC BY 4.0).'
+      },
+      {
+        heading: 'Practical Indian Dietary Adjustments for IBS',
+        paragraphs: [
+          'A structured, short-term low-FODMAP elimination and reintroduction approach—guided by a doctor or clinical dietitian—often helps identify personal food triggers without causing nutritional deficiency.',
+          'Common Indian high-FODMAP triggers to evaluate carefully: excess raw onion and garlic, large portions of rajma/chole/urad dal, milk in lactose-intolerant individuals, wheat-heavy meals, apples, mangoes, and artificial sweeteners.',
+          'Generally better-tolerated Indian staples: plain rice, idli/dosa in moderate portions, moong dal (well-cooked), curd/buttermilk, firm banana, carrot, cucumber, bottle gourd (lauki), and ginger/jeera infusions. Soluble fiber (such as isabgol / psyllium husk) is often beneficial when introduced gradually with plenty of water.'
+        ],
+        image: '/images/medical/blog5-large-intestine-openstax.jpg',
+        imageAlt: 'Detailed anatomy of the colon and haustra involved in stool transit and water absorption',
+        imageCaption: 'Detailed anatomy of the colon and haustra involved in stool transit and water absorption. Source: OpenStax College / Wikimedia Commons (CC BY 3.0).'
+      },
+      {
+        heading: 'Red-Flag Symptoms: When It Is NOT Just IBS',
+        paragraphs: [
+          'IBS is a clinical diagnosis that requires excluding organic disease.',
+          'Seek prompt gastroenterology evaluation if you notice: symptom onset after age 45–50; blood in stool or black tarry stools; unintentional weight loss or persistent fever; diarrhea that wakes you up from sleep at night; or anemia or a family history of colon cancer, IBD, or celiac disease.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Does IBS increase my risk of colorectal cancer?',
+        answer: 'No. IBS is a functional gut-brain disorder and does not cause intestinal inflammation, dysplasia, or increase colorectal cancer risk.'
+      },
+      {
+        question: 'Can medications help with IBS pain?',
+        answer: 'Yes. Antispasmodics, targeted motility agents, and low-dose gut-directed neuromodulators can substantially reduce pain and normalize bowel habits under specialist supervision.'
+      }
+    ]
+  },
+  {
+    slug: 'acute-chronic-pancreatitis-management',
+    title: 'Acute & Chronic Pancreatitis: Warning Signs, Causes & Evidence-Based Management',
+    subtitle: 'Recognizing severe abdominal pain, gallstone triggers, in-hospital acute care, and long-term enzyme management.',
+    excerpt: 'Recognizing severe upper abdominal pain, gallstone and alcohol-related triggers, hospital care for acute attacks, and enzyme replacement in chronic disease.',
+    category: 'Pancreas',
+    tags: ['Pancreas', 'Pancreatitis', 'Gallstones', 'Emergency Care', 'Enzymes'],
+    readingTime: '6 min read',
+    publishedAt: '08 November 2026',
+    updatedAt: '30 November 2026',
+    author: defaultAuthor,
+    coverImage: '/images/medical/blog6-pancreas-position-cruk.svg',
+    coverImageAlt: 'Medical diagram illustrating the position of the pancreas in relation to the liver, gallbladder, bile duct, and duodenum',
+    coverImageCaption: 'Diagram showing the retroperitoneal position of the pancreas behind the stomach. Source: Cancer Research UK / Wikimedia Commons (CC BY-SA 4.0).',
+    keyTakeaways: [
+      'Acute pancreatitis is a medical emergency requiring urgent in-hospital fluid resuscitation and monitoring.',
+      'Gallstones and heavy alcohol use are the two leading causes of acute pancreatic inflammation.',
+      'Severe upper abdominal pain radiating to the back accompanied by nausea or fever demands immediate emergency care.',
+      'Chronic pancreatitis requires Pancreatic Enzyme Replacement Therapy (PERT), diabetes control, and strict alcohol/smoking cessation.'
+    ],
+    sections: [
+      {
+        heading: 'Understanding the Pancreas and Pancreatitis',
+        paragraphs: [
+          'The pancreas sits deep in the upper abdomen behind the stomach and performs two vital roles: producing digestive enzymes (exocrine function) to break down fats, proteins, and carbohydrates, and secreting insulin and glucagon (endocrine function) to regulate blood sugar.',
+          'Pancreatitis occurs when digestive enzymes activate prematurely inside the pancreas itself, causing inflammation and tissue autodigestion.'
+        ]
+      },
+      {
+        heading: 'Common Causes in Clinical Practice',
+        paragraphs: [
+          'Because the common bile duct and the main pancreatic duct share an exit into the duodenum, biliary and metabolic factors are leading triggers.',
+          'Gallstones: A small stone migrating out of the gallbladder can temporarily block the pancreatic duct opening, triggering acute pancreatitis.',
+          'Alcohol consumption: Heavy or sustained alcohol intake is a major cause of both acute flares and progression to chronic pancreatitis.',
+          'Other clinically important causes: severely elevated blood triglycerides (>500–1000 mg/dL), certain medications, autoimmune pancreatitis, structural duct anomalies, smoking, and genetic predisposition.'
+        ],
+        image: '/images/medical/blog6-accessory-organs-openstax.jpg',
+        imageAlt: 'Anatomical relationship between the liver, gallbladder, common bile duct, and pancreatic duct entering the duodenum',
+        imageCaption: 'Anatomical relationship between the liver, gallbladder, common bile duct, and pancreatic duct entering the duodenum. Source: OpenStax College / Wikimedia Commons (CC BY 3.0).'
+      },
+      {
+        heading: 'Emergency Warning Signs of Acute Pancreatitis',
+        paragraphs: [
+          'Acute pancreatitis is a medical emergency requiring immediate hospital evaluation. Go to an emergency department promptly if you experience:',
+          'Sudden, severe upper abdominal pain that often radiates straight through to the back; persistent nausea and vomiting with inability to keep fluids down; fever, rapid heartbeat, abdominal swelling, or yellowing of the eyes (jaundice); or dizziness, confusion, or shortness of breath.'
         ],
         callout: {
           type: 'warning',
-          title: 'Emergency Action',
-          text: 'Acute severe pancreatitis is a medical emergency requiring rapid hospitalization, aggressive intravenous hydration, and continuous organ-support monitoring.'
+          title: 'Immediate Emergency Care Required',
+          text: 'Never attempt home remedies or wait for an outpatient appointment with severe, unrelenting upper abdominal pain radiating to the back. Seek nearest emergency hospital care.'
         }
       },
       {
-        heading: 'Advanced Endoscopic Solutions (ERCP & EUS)',
+        heading: 'How Acute vs. Chronic Pancreatitis Are Managed',
         paragraphs: [
-          'In gallstone-induced pancreatitis, timely clearance of the common bile duct is critical. Using Endoscopic Retrograde Cholangiopancreatography (ERCP), we introduce specialized cannulas into the ampulla of Vater to perform sphincterotomy, remove obstructing stones, or place temporary pancreatic stents.',
-          'For occult micro-lithiasis or chronic ductal evaluation, Endoscopic Ultrasound (EUS) provides sub-millimeter anatomical detail superior to traditional external CT scans.'
+          'Acute Pancreatitis: Managed in the hospital with carefully monitored intravenous fluids, pain control, early nutritional support once tolerated, and targeted treatment of the underlying cause (such as ERCP if there is an impacted bile duct stone with cholangitis, or planned gallbladder surgery once inflammation settles).',
+          'Chronic Pancreatitis: Long-standing inflammation can gradually cause duct scarring, calcifications, chronic pain, fat malabsorption (oily, foul-smelling stools), weight loss, and pancreatogenic diabetes (Type 3c). Long-term care includes strict alcohol and tobacco cessation, small low-fat balanced meals, Pancreatic Enzyme Replacement Therapy (PERT) taken with meals, fat-soluble vitamin monitoring, diabetes care, and endoscopic or surgical duct drainage when strictures or stones cause obstruction.'
         ]
       }
     ],
     faqs: [
       {
-        question: 'Can gallstones cause pancreatitis without gallbladder pain?',
-        answer: 'Yes. Small "silent" gallstones or biliary sludge can pass through the cystic duct and lodge transiently at the pancreatic duct orifice without preceding biliary colic.'
+        question: 'Can gallstone pancreatitis happen again?',
+        answer: 'Yes. Unless the underlying gallbladder stones are removed surgically (cholecystectomy), the risk of recurrent attacks remains high once the acute inflammation subsides.'
       },
       {
-        question: 'What dietary changes are necessary after recovering from pancreatitis?',
-        answer: 'A strict low-fat dietary pattern, complete cessation of alcohol and tobacco, and eating smaller, more frequent meals are essential to reduce pancreatic metabolic workload.'
+        question: 'What is PERT therapy for chronic pancreatitis?',
+        answer: 'Pancreatic Enzyme Replacement Therapy consists of enteric-coated capsules containing lipase, protease, and amylase taken with meals to ensure proper digestion and prevent nutrient malabsorption.'
       }
     ]
   },
   {
-    slug: 'colonoscopy-screening-preventing-colorectal-cancer',
-    title: 'Preventative Colonoscopy: Why Timely Screening Saves Lives After Age 45',
-    subtitle: 'Colorectal cancer is one of the most preventable malignancies when precancerous polyps are identified and removed early.',
-    excerpt: 'Unlike many cancer screening tools that merely detect tumors after they form, colonoscopy allows gastroenterologists to prevent cancer altogether by removing adenomatous polyps during the examination.',
-    category: 'Endoscopy & Procedures',
-    tags: ['Colonoscopy', 'Cancer Prevention', 'Polyps', 'Screening'],
-    readingTime: '5 min read',
-    publishedAt: '01 October 2026',
-    updatedAt: '12 October 2026',
-    author: {
-      name: 'Dr. Sushant Kumar Sethi',
-      title: 'Senior Consultant, Gastroenterology, Hepatology, Therapeutic Endoscopy & Liver Transplantation',
-      qualifications: 'MBBS, MD (Medicine), DNB (Gastroenterology)',
-      experience: '25+ Years Experience'
-    },
-    coverImage: '/images/blog-colonoscopy.jpg',
-    coverImageAlt: 'Clinical medical consultation and preventative colon screening',
+    slug: 'gallstones-bile-duct-stones-and-ercp',
+    title: 'Gallstones, Bile Duct Stones & ERCP: Symptoms, Diagnosis & Therapeutic Endoscopy',
+    subtitle: 'How stones move from the gallbladder into the common bile duct, signs of obstructive jaundice, and how ERCP clears blockages.',
+    excerpt: 'How stones move from the gallbladder into the common bile duct, warning signs of obstructive jaundice, and how ERCP clears blockages safely.',
+    category: 'Biliary & ERCP',
+    tags: ['Gallstones', 'Bile Duct', 'ERCP', 'Jaundice', 'Therapeutic Endoscopy'],
+    readingTime: '6 min read',
+    publishedAt: '22 November 2026',
+    updatedAt: '30 November 2026',
+    author: defaultAuthor,
+    coverImage: '/images/medical/blog7-gallstones-blausen.png',
+    coverImageAlt: 'Medical illustration showing gallstones inside the gallbladder and obstructing the bile duct',
+    coverImageCaption: 'Anatomical illustration of gallstones (cholelithiasis) inside the gallbladder and biliary ducts. Source: BruceBlaus / Wikimedia Commons (CC BY-SA 4.0).',
     keyTakeaways: [
-      'Screening guidelines recommend average-risk adults begin routine colorectal cancer screening at age 45.',
-      'Most colorectal cancers begin as harmless, non-cancerous growths called adenomatous polyps that take 7 to 10 years to transform.',
-      'Polypectomy performed during a screening colonoscopy removes polyps before they ever have the chance to become malignant.',
-      'Modern bowel preparation solutions are significantly smaller in volume and far easier to tolerate than older formulations.'
+      'Gallstones in the gallbladder can migrate into the common bile duct, obstructing bile flow and causing jaundice.',
+      'Signs of common bile duct obstruction include tea-colored urine, clay-colored stools, yellowing eyes, and right upper pain.',
+      'Therapeutic ERCP allows endoscopic removal of ductal stones and stent placement without open abdominal surgery.',
+      'Following ERCP stone clearance, laparoscopic gallbladder removal is typically planned to prevent recurrence.'
     ],
     sections: [
       {
-        heading: 'Why Prevention is Superior to Early Detection',
+        heading: 'Gallstones vs. Common Bile Duct Stones',
         paragraphs: [
-          'In oncology, detection often means discovering an existing malignancy at Stage 1 or 2. Colonoscopy is unique: it is one of the rare clinical procedures that actually prevents cancer from developing in the first place.',
-          'Colorectal malignancies almost universally arise from the adenoma-carcinoma sequence—a gradual process whereby benign polyps on the mucosal lining acquire genetic mutations over 7 to 10 years. By identifying and safely snaring these polyps during a 20-minute outpatient colonoscopy, the threat is eliminated.'
+          'Gallstones are hardened deposits of cholesterol or bile pigment that form inside the gallbladder. Many gallstones remain silent and are discovered incidentally on an abdominal ultrasound.',
+          'However, if a stone blocks the outlet of the gallbladder, it causes biliary colic (sharp right upper abdominal pain, often after a fatty meal) or gallbladder inflammation (cholecystitis). When a stone slips out of the gallbladder and lodges in the common bile duct (choledocholithiasis), it blocks bile flow from the liver to the intestine.',
+          'This requires timely gastroenterology evaluation because blocked bile can lead to obstructive jaundice, acute cholangitis (a serious bile duct infection), or gallstone pancreatitis.'
         ]
       },
       {
-        heading: 'When Should You Schedule Your Screening?',
+        heading: 'Warning Symptoms That Need Prompt Evaluation',
         paragraphs: [
-          '• Average Risk: International gastroenterology guidelines recommend beginning screening at age 45 for all individuals without symptoms.',
-          '• Higher Risk: If you have a first-degree relative (parent, sibling, child) diagnosed with colorectal cancer or advanced adenomas, screening should commence at age 40, or 10 years younger than the earliest family diagnosis.',
-          '• Symptom-Driven: Any person experiencing persistent changes in bowel habits, rectal bleeding, unexplained iron-deficiency anemia, or chronic tenesmus should be evaluated promptly regardless of age.'
+          'Key warning signs of common bile duct involvement include:',
+          'Intense right upper abdominal or central upper stomach pain lasting more than 30 minutes; yellowing of the eyes or skin (jaundice) accompanied by dark tea-colored urine and pale stools; fever with chills and shivering alongside abdominal pain (a sign of possible cholangitis — seek urgent medical care); and persistent nausea, vomiting, or skin itching.'
         ]
       },
       {
-        heading: 'Comfort and Safety First',
+        heading: 'How Therapeutic ERCP Clears Bile Duct Stones',
         paragraphs: [
-          'Under supervised monitored anesthesia care (MAC), you remain completely asleep and comfortable during the entirety of the examination. You feel no pain or cramping.',
-          'Advanced endoscopic optics featuring wide-field view and artificial intelligence polyp-detection algorithms ensure meticulous mucosal inspection from the cecum to the rectum.'
+          'ERCP (Endoscopic Retrograde Cholangiopancreatography) is a specialized therapeutic endoscopic procedure performed under fluoroscopic (X-ray) guidance and conscious sedation:',
+          'A specialized side-viewing duodenoscope is passed through the mouth into the duodenum where the bile duct opens. Contrast dye is gently injected under fluoroscopy to map the biliary tree and locate the stone or narrowing.',
+          'A small controlled incision (sphincterotomy) is made at the duct exit so the stone can be safely extracted into the intestine using a tiny balloon catheter or wire basket. If stricture or infection is present, a temporary biliary stent is placed to maintain drainage.'
+        ],
+        image: '/images/medical/blog7-ercp-procedure-cruk.svg',
+        imageAlt: 'Detailed diagram of Endoscopic Retrograde Cholangiopancreatography (ERCP) accessing the bile and pancreatic ducts',
+        imageCaption: 'Detailed diagram of Endoscopic Retrograde Cholangiopancreatography (ERCP) accessing the bile and pancreatic ducts. Source: Cancer Research UK / Wikimedia Commons (CC BY-SA 4.0).'
+      },
+      {
+        heading: 'Procedure Risks & Follow-Up Planning',
+        paragraphs: [
+          'ERCP is a specialized therapeutic intervention rather than a simple diagnostic test. Your specialist will discuss its benefits and potential risks prior to consent—including post-ERCP pancreatitis (the most common complication), bleeding after sphincterotomy, infection (cholangitis), and rare duct or duodenal perforation.',
+          'After bile duct stones are cleared via ERCP, doctors typically discuss subsequent laparoscopic gallbladder removal (cholecystectomy) with a surgeon to prevent future stone migration.'
         ]
       }
     ],
     faqs: [
       {
-        question: 'Does removing a polyp hurt?',
-        answer: 'No. The inner lining of the large intestine lacks pain-sensing nerves. Polypectomy is completely painless and bloodless.'
+        question: 'Does ERCP remove the gallbladder?',
+        answer: 'No. ERCP clears stones and relieves blockages in the bile duct. Gallbladder removal (cholecystectomy) is performed separately by a surgeon to prevent future stones.'
       },
       {
-        question: 'How often do I need a colonoscopy if my results are normal?',
-        answer: 'If your colonoscopy is of high quality with optimal bowel preparation and no polyps are found, the recommended screening interval is generally once every 10 years.'
+        question: 'How soon can jaundice clear after ERCP?',
+        answer: 'Once bile duct drainage is re-established, bilirubin levels typically begin decreasing within 24 to 48 hours, with yellowing of the eyes and skin resolving over several days.'
+      }
+    ]
+  },
+  {
+    slug: 'ulcerative-colitis-and-ibd-care-guide',
+    title: 'Ulcerative Colitis & Inflammatory Bowel Disease (IBD): Diagnosis, Classification & Remission Care',
+    subtitle: 'Understanding proctitis vs. pancolitis, colonoscopic biopsy confirmation, modern maintenance therapies, and cancer surveillance.',
+    excerpt: 'Understanding proctitis vs. pancolitis, colonoscopic biopsy confirmation, modern maintenance therapies, and colon cancer surveillance in long-standing IBD.',
+    category: 'IBD Care',
+    tags: ['Ulcerative Colitis', 'IBD', 'Colonoscopy', 'Biopsy', 'Remission Care'],
+    readingTime: '7 min read',
+    publishedAt: '25 November 2026',
+    updatedAt: '30 November 2026',
+    author: defaultAuthor,
+    coverImage: '/images/medical/blog8-colitis-classification.jpg',
+    coverImageAlt: 'Color-coded anatomical diagram showing proctitis, left-sided colitis, and pancolitis patterns in ulcerative colitis',
+    coverImageCaption: 'Montreal classification of ulcerative colitis extent: proctitis, left-sided colitis, and extensive/pancolitis. Source: Wikimedia Commons (CC BY-SA 4.0).',
+    keyTakeaways: [
+      'Ulcerative colitis causes continuous mucosal inflammation of the colon and rectum, distinct from patchy transmural Crohn’s disease.',
+      'Diagnosis requires excluding infectious mimics through stool tests, inflammatory markers, and ileocolonoscopy with biopsies.',
+      'Modern IBD treatment targets both clinical symptom relief and endoscopic mucosal healing to prevent disease progression.',
+      'Never stop maintenance therapy (such as 5-ASA or biologics) abruptly, even during extended periods of feeling well.'
+    ],
+    sections: [
+      {
+        heading: 'What Is Ulcerative Colitis?',
+        paragraphs: [
+          'Ulcerative Colitis (UC) is a chronic form of Inflammatory Bowel Disease (IBD) in which an overactive immune response causes continuous inflammation and superficial ulcers in the inner mucosal lining of the large intestine (colon and rectum).',
+          'Unlike Crohn\'s disease—which can affect any segment of the digestive tract in patchy areas—ulcerative colitis begins in the rectum and extends upward in a continuous pattern. Doctors classify UC by how much of the colon is involved (Montreal Classification): Ulcerative Proctitis (limited to the rectum), Left-Sided Colitis (extends up to the splenic flexure), and Extensive Colitis / Pancolitis (involves most or all of the colon).'
+        ]
+      },
+      {
+        heading: 'Common Symptoms & Flare Warning Signs',
+        paragraphs: [
+          'Frequent loose stools mixed with blood and mucus; urgent need to pass stools (tenesmus) or waking at night to use the restroom; and lower abdominal cramping, fatigue, and iron-deficiency anemia.',
+          'Seek urgent hospital assessment if you pass more than 6 bloody stools per day, develop fever, rapid heart rate, severe abdominal distension, or marked weakness (possible acute severe colitis).'
+        ]
+      },
+      {
+        heading: 'How Ulcerative Colitis Is Confirmed: Colonoscopy & Biopsy',
+        paragraphs: [
+          'Because infectious colitis (such as amoebiasis, bacterial dysentery, or intestinal tuberculosis in India) can mimic IBD, accurate diagnosis requires stool infection testing, inflammatory markers (such as CRP and fecal calprotectin), and ileocolonoscopy with mucosal biopsies.',
+          'Endoscopy allows direct visualization of mucosal erythema, loss of vascular pattern, friability, and ulcerations.'
+        ],
+        image: '/images/medical/blog8-colitis-endoscopy.jpg',
+        imageAlt: 'Real endoscopic photograph illustrating mucosal inflammation and ulceration in inflammatory bowel disease',
+        imageCaption: 'Real endoscopic photograph illustrating mucosal inflammation and ulceration in inflammatory bowel disease. Source: Samir / Wikimedia Commons (CC BY-SA 3.0).'
+      },
+      {
+        heading: 'Histopathology Biopsy & Crypt Architecture',
+        paragraphs: [
+          'Microscopic examination of mucosal biopsies demonstrates crypt architectural distortion, crypt abscesses, and lamina propria plasmacytosis that definitively confirm chronic idiopathic IBD.',
+          'Histology also rules out granulomas (which would suggest Crohn’s disease or tuberculosis) and dysplasia.'
+        ],
+        image: '/images/medical/blog8-colitis-biopsy-histology.jpg',
+        imageAlt: 'Microscopic histopathology (H&E stain) of an endoscopic biopsy in active ulcerative colitis',
+        imageCaption: 'Microscopic histopathology (H&E stain) of an endoscopic biopsy in active ulcerative colitis. Source: KGH / Wikimedia Commons (CC BY-SA 3.0).'
+      },
+      {
+        heading: 'Modern Treatment Goals: Symptom Control & Mucosal Healing',
+        paragraphs: [
+          'While ulcerative colitis is a long-term condition without a single permanent cure, structured medical therapy helps most patients achieve sustained clinical and endoscopic remission:',
+          '5-ASA Medications (Mesalamine): First-line oral and/or topical (suppository/enema) maintenance therapy for mild-to-moderate disease.',
+          'Short-Term Corticosteroids: Used strictly to calm acute flares—not as long-term maintenance due to side effects.',
+          'Immunomodulators, Biologics & Small-Molecule Therapies: Considered for moderate-to-severe or steroid-dependent disease after screening for latent infections (including tuberculosis and hepatitis B).',
+          'Important Caution: Never stop maintenance medication abruptly once symptoms improve; consistent adherence significantly reduces flare frequency.'
+        ]
+      },
+      {
+        heading: 'Long-Term Surveillance & Healthy Living With IBD',
+        paragraphs: [
+          'Patients with extensive ulcerative colitis lasting 8–10 years or longer are advised to undergo periodic surveillance colonoscopy to monitor for microscopic dysplasia.',
+          'Maintaining balanced nutrition, correcting iron and vitamin D/B12 deficiencies, keeping vaccinations up to date, and attending regular gastroenterology follow-ups support a full, active life.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Can I stop taking mesalamine once bleeding stops?',
+        answer: 'No. Stopping maintenance medication is the most common cause of symptom relapse. Maintenance therapy prevents recurrent flares and reduces long-term cancer risk.'
+      },
+      {
+        question: 'Is surgery ever necessary for ulcerative colitis?',
+        answer: 'Surgery (proctocolectomy) is considered when medical therapy cannot control severe acute colitis or if precancerous dysplasia is detected on surveillance biopsies.'
       }
     ]
   }

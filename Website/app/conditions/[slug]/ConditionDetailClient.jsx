@@ -34,7 +34,9 @@ export default function ConditionDetailClient({ condition, relatedConditions }) 
 
             <h1 className="doctor-hero-h1">
               {condition.title}.<br />
-              <span style={{ fontStyle: 'italic', fontWeight: 400 }}>Let&apos;s understand it.</span>
+              <span style={{ fontStyle: 'italic', fontWeight: 400 }}>
+                {condition.subtitle || "Let's understand it."}
+              </span>
             </h1>
 
             <p className="doctor-hero-subtitle">
@@ -43,28 +45,43 @@ export default function ConditionDetailClient({ condition, relatedConditions }) 
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="meet-img-frame" style={{ maxWidth: '380px', width: '100%', borderRadius: '140px 20px 20px 20px' }}>
-              <Image
-                src={condition.image}
-                alt={condition.title}
-                width={380}
-                height={260}
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-                priority
-              />
-              <div style={{
-                background: 'var(--color-olive-dark, #283618)',
-                color: '#ffffff',
-                padding: '7px 16px',
-                fontSize: '0.68rem',
-                fontWeight: 600,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                textAlign: 'center'
-              }}>
-                CLINICAL SPECIALIST CARE • APOLLO HOSPITALS
+            <figure className="meet-img-frame" style={{ maxWidth: '420px', width: '100%', borderRadius: '16px', overflow: 'hidden', margin: 0, border: '1px solid var(--color-border-light)', background: '#ffffff', boxShadow: '0 8px 24px rgba(0,0,0,0.06)' }}>
+              <div style={{ position: 'relative', width: '100%', height: '260px', background: '#faf9f6' }}>
+                <Image
+                  src={condition.image}
+                  alt={condition.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 420px"
+                  style={{ objectFit: 'contain' }}
+                  priority
+                />
               </div>
-            </div>
+              {condition.imageCaption ? (
+                <figcaption style={{
+                  background: 'rgba(250, 248, 245, 0.98)',
+                  color: 'var(--color-text-body)',
+                  padding: '10px 16px',
+                  fontSize: '0.78rem',
+                  lineHeight: '1.45',
+                  borderTop: '1px solid var(--color-border-light)'
+                }}>
+                  {condition.imageCaption}
+                </figcaption>
+              ) : (
+                <div style={{
+                  background: 'var(--color-olive-dark, #283618)',
+                  color: '#ffffff',
+                  padding: '7px 16px',
+                  fontSize: '0.68rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  textAlign: 'center'
+                }}>
+                  CLINICAL SPECIALIST CARE • APOLLO HOSPITALS
+                </div>
+              )}
+            </figure>
           </div>
         </div>
 
@@ -97,7 +114,7 @@ export default function ConditionDetailClient({ condition, relatedConditions }) 
                 01 / UNDERSTANDING THE CONDITION
               </div>
               <h2 style={{ fontSize: '2rem', color: 'var(--color-heading)', marginBottom: '16px' }}>
-                What is {condition.title.toLowerCase()}?
+                {condition.heading01 || `What is ${condition.title}?`}
               </h2>
               <p style={{ fontSize: '1.02rem', lineHeight: '1.7', color: 'var(--color-text-body)' }}>
                 {condition.overview}
@@ -234,6 +251,35 @@ export default function ConditionDetailClient({ condition, relatedConditions }) 
                   {condition.beforeConsultation}
                 </div>
               </div>
+
+              {condition.articleLink && (
+                <div style={{
+                  marginTop: '28px',
+                  padding: '22px 24px',
+                  borderRadius: '16px',
+                  background: 'linear-gradient(135deg, rgba(40, 54, 24, 0.05) 0%, rgba(33, 51, 96, 0.06) 100%)',
+                  border: '1px solid rgba(40, 54, 24, 0.2)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px'
+                }}>
+                  <div style={{ fontSize: '0.74rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-olive-dark, #283618)', fontWeight: 700 }}>
+                    RELATED CLINICAL GUIDANCE ARTICLE
+                  </div>
+                  <h4 style={{ fontSize: '1.2rem', color: 'var(--color-heading)', margin: 0 }}>
+                    {condition.articleTitle}
+                  </h4>
+                  <p style={{ fontSize: '0.92rem', color: 'var(--color-text-body)', margin: '4px 0 10px', lineHeight: 1.5 }}>
+                    Read Dr. Sethi&apos;s evidence-based clinical guide with detailed diagnostics, dietary strategies, and preventive guidance.
+                  </p>
+                  <div>
+                    <Link href={condition.articleLink} className="link-with-arrow" style={{ fontWeight: 600, fontSize: '0.92rem' }}>
+                      <span>Read the full article</span>
+                      <span className="arrow-icon">↗</span>
+                    </Link>
+                  </div>
+                </div>
+              )}
             </section>
 
             {/* 05: Common Questions */}
@@ -270,6 +316,57 @@ export default function ConditionDetailClient({ condition, relatedConditions }) 
               <div style={{ marginTop: '24px', fontSize: '0.78rem', color: 'var(--color-text-light)' }}>
                 Patient education • Updated November 2026<br />
                 General information. This page supports a conversation with your clinician and does not provide an individual diagnosis or treatment plan.
+              </div>
+
+              {/* Mandatory NMC / IMC Doctor Card & Verification Block */}
+              <div className="article-author-card" style={{
+                display: 'flex',
+                gap: '24px',
+                alignItems: 'flex-start',
+                background: '#ffffff',
+                border: '1px solid var(--color-border-light)',
+                borderRadius: '16px',
+                padding: '28px',
+                marginTop: '45px',
+                boxShadow: '0 8px 24px rgba(0,0,0,0.04)'
+              }}>
+                <Image
+                  src="/images/dr-sushant-sethi-portrait.jpg"
+                  alt={doctorData.doctor.fullName}
+                  width={90}
+                  height={90}
+                  className="article-author-img"
+                  style={{ borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                />
+                <div>
+                  <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-olive-dark, #283618)', fontWeight: 700, marginBottom: '4px' }}>
+                    Verified Medical Practitioner &amp; Clinical Lead
+                  </div>
+                  <h4 style={{ fontSize: '1.35rem', color: 'var(--color-heading)', marginBottom: '4px' }}>
+                    {doctorData.doctor.fullName}
+                  </h4>
+                  <div style={{ fontSize: '0.88rem', color: 'var(--color-primary)', fontWeight: 600, marginBottom: '6px' }}>
+                    {doctorData.doctor.primaryTitle}
+                  </div>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--color-text-light)', marginBottom: '8px' }}>
+                    Apollo Hospitals, Bhubaneswar • {doctorData.doctor.degrees.join(' • ')} • Fellowship in EUS &amp; ERCP (AIG Hyderabad)
+                  </div>
+                  <div style={{
+                    background: 'rgba(40, 54, 24, 0.06)',
+                    border: '1px solid rgba(40, 54, 24, 0.15)',
+                    borderRadius: '6px',
+                    padding: '6px 12px',
+                    fontSize: '0.8rem',
+                    color: 'var(--color-text-body)',
+                    marginBottom: '10px',
+                    display: 'inline-block'
+                  }}>
+                    <strong>Verified Registrations:</strong> 13014/1997 (Orissa Council of Medical Registration) | 23911/DELHI/2000 (Delhi Medical Council)
+                  </div>
+                  <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: 'var(--color-text-body)', margin: 0 }}>
+                    {doctorData.doctor.experienceSummary} Head of Academics, Department of Gastroenterology &amp; Hepatology, Apollo Hospitals, Bhubaneswar. Compliant with IMC Regulations, 2002 and NMC Guidelines.
+                  </p>
+                </div>
               </div>
             </section>
           </div>

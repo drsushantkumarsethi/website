@@ -98,19 +98,23 @@ export default function BlogArticleClient({ post, relatedPosts, doctor }) {
           </div>
 
           {/* Hero Image */}
-          <div className="article-hero-img-wrap">
-            <Image
-              src={post.coverImage}
-              alt={post.coverImageAlt}
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 860px"
-              style={{ objectFit: 'cover' }}
-            />
-          </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-light)', marginTop: '8px', textAlign: 'center' }}>
-            Photo: {post.coverImageAlt} (Educational Medical Imagery)
-          </div>
+          <figure style={{ margin: '0 0 32px' }}>
+            <div className="article-hero-img-wrap" style={{ position: 'relative', width: '100%', height: '400px', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--color-border-light)', background: '#f8fafc' }}>
+              <Image
+                src={post.coverImage}
+                alt={post.coverImageAlt}
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 860px"
+                style={{ objectFit: 'contain' }}
+              />
+            </div>
+            {post.coverImageCaption && (
+              <figcaption style={{ fontSize: '0.84rem', color: 'var(--color-text-muted)', marginTop: '10px', textAlign: 'center', lineHeight: 1.5 }}>
+                {post.coverImageCaption}
+              </figcaption>
+            )}
+          </figure>
         </div>
       </header>
 
@@ -143,6 +147,25 @@ export default function BlogArticleClient({ post, relatedPosts, doctor }) {
                 {sec.paragraphs.map((p, pIdx) => (
                   <p key={pIdx}>{p}</p>
                 ))}
+
+                {sec.image && (
+                  <figure style={{ margin: '24px 0 28px', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--color-border-light)', background: '#f8fafc' }}>
+                    <div style={{ position: 'relative', width: '100%', height: '360px' }}>
+                      <Image
+                        src={sec.image}
+                        alt={sec.imageAlt || sec.heading}
+                        fill
+                        sizes="(max-width: 900px) 100vw, 860px"
+                        style={{ objectFit: 'contain' }}
+                      />
+                    </div>
+                    {sec.imageCaption && (
+                      <figcaption style={{ padding: '10px 16px', fontSize: '0.82rem', color: 'var(--color-text-muted)', background: '#faf9f6', borderTop: '1px solid var(--color-border-light)', lineHeight: 1.5 }}>
+                        {sec.imageCaption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
 
                 {sec.callout && (
                   <div className={`article-callout-box ${sec.callout.type === 'warning' ? 'article-callout-warning' : 'article-callout-info'}`}>
@@ -222,27 +245,53 @@ export default function BlogArticleClient({ post, relatedPosts, doctor }) {
             </section>
           )}
 
-          {/* Doctor Bio Card */}
-          <div className="article-author-card">
+          {/* Doctor Bio Card with Mandatory NMC Registration & Compliance */}
+          <div className="article-author-card" style={{
+            display: 'flex',
+            gap: '24px',
+            alignItems: 'flex-start',
+            background: '#ffffff',
+            border: '1px solid var(--color-border-light)',
+            borderRadius: '16px',
+            padding: '28px',
+            marginTop: '45px',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.04)'
+          }}>
             <Image
               src="/images/dr-sushant-sethi-portrait.jpg"
               alt={doctor.fullName}
               width={90}
               height={90}
               className="article-author-img"
+              style={{ borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
             />
             <div>
-              <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-text-light)', marginBottom: '4px' }}>
-                Author &amp; Specialist
+              <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-olive-dark, #283618)', fontWeight: 700, marginBottom: '4px' }}>
+                Verified Medical Practitioner &amp; Author
               </div>
               <h4 style={{ fontSize: '1.35rem', color: 'var(--color-heading)', marginBottom: '4px' }}>
                 {doctor.fullName}
               </h4>
-              <div style={{ fontSize: '0.88rem', color: 'var(--color-primary)', fontWeight: 500, marginBottom: '8px' }}>
-                {doctor.primaryTitle} • {doctor.degrees.join(' • ')}
+              <div style={{ fontSize: '0.88rem', color: 'var(--color-primary)', fontWeight: 600, marginBottom: '6px' }}>
+                {doctor.primaryTitle}
               </div>
-              <p style={{ fontSize: '0.92rem', lineHeight: 1.6, color: 'var(--color-text-body)', margin: 0 }}>
-                {doctor.experienceSummary} Head of Academics, Gastroenterology, Hepatology, Therapeutic Endoscopy &amp; Liver Transplantation at Apollo Hospitals Bhubaneswar.
+              <div style={{ fontSize: '0.84rem', color: 'var(--color-text-light)', marginBottom: '8px' }}>
+                Apollo Hospitals, Bhubaneswar • {doctor.degrees.join(' • ')} • Fellowship in EUS &amp; ERCP (AIG Hyderabad)
+              </div>
+              <div style={{
+                background: 'rgba(40, 54, 24, 0.06)',
+                border: '1px solid rgba(40, 54, 24, 0.15)',
+                borderRadius: '6px',
+                padding: '6px 12px',
+                fontSize: '0.8rem',
+                color: 'var(--color-text-body)',
+                marginBottom: '10px',
+                display: 'inline-block'
+              }}>
+                <strong>Verified Registrations:</strong> 13014/1997 (Orissa Council of Medical Registration) | 23911/DELHI/2000 (Delhi Medical Council)
+              </div>
+              <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: 'var(--color-text-body)', margin: 0 }}>
+                {doctor.experienceSummary} Head of Academics, Department of Gastroenterology &amp; Hepatology, Apollo Hospitals, Bhubaneswar. Compliant with IMC Regulations, 2002 and NMC Guidelines.
               </p>
             </div>
           </div>

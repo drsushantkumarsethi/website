@@ -15,10 +15,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const post = blogPosts.find((p) => p.slug === params.slug);
   if (!post) {
-    return { title: 'Article Not Found | Dr. Sushant Kumar Sethi' };
+    return { title: 'Article Not Found' };
   }
   return {
-    title: `${post.title} | Dr. Sushant Kumar Sethi`,
+    title: post.title,
     description: post.excerpt,
     keywords: post.tags,
   };

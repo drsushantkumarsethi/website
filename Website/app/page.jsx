@@ -357,21 +357,22 @@ export default function HomePage() {
 
           <div className="conditions-cards-3">
             {doctorData.doctor.conditions.slice(0, 3).map((item) => (
-              <div key={item.id} className="condition-card">
-                <div className="condition-img-wrap">
+              <div key={item.slug || item.id} className="condition-card">
+                <div className="condition-img-wrap" style={{ background: '#faf9f6' }}>
                   <Image
                     src={item.image}
                     alt={item.title}
-                    width={320}
-                    height={180}
+                    width={380}
+                    height={220}
                     className="condition-img"
+                    style={{ objectFit: 'contain' }}
                   />
                   <span className="condition-num-badge">{item.number}</span>
                 </div>
                 <div className="condition-body">
-                  <div className="condition-cat">{item.category}</div>
+                  <div className="condition-cat">{item.categoryTag || item.category}</div>
                   <h3 className="condition-title">{item.title}</h3>
-                  <p className="condition-desc">{item.description}</p>
+                  <p className="condition-desc">{item.shortDescription || item.description}</p>
                   <div>
                     <Link href={`/conditions/${item.slug || item.id}`} className="link-with-arrow">
                       <span>Understand the condition</span>
@@ -599,52 +600,56 @@ export default function HomePage() {
             <div>
               <div className="eyebrow-wrap">
                 <span className="eyebrow-line"></span>
-                <span className="eyebrow-text">PATIENT EDUCATION &amp; ARTICLES</span>
+                <span className="eyebrow-text">CLINICAL GUIDANCE ARTICLES</span>
               </div>
-              <h2 style={{ fontSize: '2.5rem', color: 'var(--color-heading)' }}>
+              <h2 style={{ fontSize: '2.5rem', color: 'var(--color-heading)', marginBottom: '8px' }}>
                 Clinical guidance.<br />Written for understanding.
               </h2>
+              <p style={{ color: 'var(--color-text-body)', fontSize: '1.05rem', maxWidth: '640px', margin: 0 }}>
+                Evidence-based perspectives on digestive wellness, liver health, endoscopy, and colorectal disease.
+              </p>
             </div>
             <div>
               <Link href="/blog" className="link-with-arrow">
-                <span>View all articles</span>
+                <span>View all 8 articles</span>
                 <span className="arrow-icon">↗</span>
               </Link>
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '30px' }}>
-            {blogPosts.slice(0, 3).map((post) => (
-              <article key={post.slug} className="blog-card">
-                <div className="blog-card-media">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '28px' }}>
+            {blogPosts.map((post) => (
+              <article key={post.slug} className="blog-card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                <div className="blog-card-media" style={{ background: '#faf9f6', position: 'relative', height: '200px' }}>
                   <Image
                     src={post.coverImage}
                     alt={post.coverImageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                     className="blog-card-img"
+                    style={{ objectFit: 'contain', padding: '12px' }}
                   />
                   <div className="blog-card-badge">{post.category}</div>
                 </div>
-                <div className="blog-card-body">
-                  <div className="blog-card-meta">
+                <div className="blog-card-body" style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: '20px 22px' }}>
+                  <div className="blog-card-meta" style={{ marginBottom: '8px' }}>
                     <span>{post.readingTime}</span>
                     <span>•</span>
                     <span>{post.publishedAt}</span>
                   </div>
-                  <h3 className="blog-card-title">
+                  <h3 className="blog-card-title" style={{ fontSize: '1.12rem', lineHeight: '1.4', marginBottom: '10px' }}>
                     <Link href={`/blog/${post.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
                       {post.title}
                     </Link>
                   </h3>
-                  <p className="blog-card-excerpt">
+                  <p className="blog-card-excerpt" style={{ fontSize: '0.88rem', lineHeight: '1.55', flex: 1, marginBottom: '16px' }}>
                     {post.excerpt}
                   </p>
-                  <div className="blog-card-footer">
-                    <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--color-heading)' }}>
+                  <div className="blog-card-footer" style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-heading)' }}>
                       {post.author.name}
                     </span>
-                    <Link href={`/blog/${post.slug}`} className="link-with-arrow" style={{ fontSize: '0.86rem', fontWeight: 600 }}>
+                    <Link href={`/blog/${post.slug}`} className="link-with-arrow" style={{ fontSize: '0.84rem', fontWeight: 600 }}>
                       <span>Read guide</span>
                       <span className="arrow-icon">↗</span>
                     </Link>
