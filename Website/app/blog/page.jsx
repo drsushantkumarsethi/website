@@ -140,7 +140,7 @@ export default function BlogIndexPage() {
                     <div className="blog-card-footer">
                       <div className="blog-author-tag">
                         <Image
-                          src="/images/dr-sushant-sethi.jpg"
+                          src="/images/dr-sushant-sethi-portrait.jpg"
                           alt={featuredPost.author.name}
                           width={36}
                           height={36}
@@ -198,7 +198,7 @@ export default function BlogIndexPage() {
                       <div className="blog-card-footer">
                         <div className="blog-author-tag">
                           <Image
-                            src="/images/dr-sushant-sethi.jpg"
+                            src="/images/dr-sushant-sethi-portrait.jpg"
                             alt={post.author.name}
                             width={30}
                             height={30}

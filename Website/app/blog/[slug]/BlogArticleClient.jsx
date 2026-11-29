@@ -80,7 +80,7 @@ export default function BlogArticleClient({ post, relatedPosts, doctor }) {
           {/* Author Badge */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', borderTop: '1px solid var(--color-border-light)', borderBottom: '1px solid var(--color-border-light)', padding: '16px 0' }}>
             <Image
-              src="/images/dr-sushant-sethi.jpg"
+              src="/images/dr-sushant-sethi-portrait.jpg"
               alt={post.author.name}
               width={48}
               height={48}
@@ -225,7 +225,7 @@ export default function BlogArticleClient({ post, relatedPosts, doctor }) {
           {/* Doctor Bio Card */}
           <div className="article-author-card">
             <Image
-              src="/images/dr-sushant-sethi.jpg"
+              src="/images/dr-sushant-sethi-portrait.jpg"
               alt={doctor.fullName}
               width={90}
               height={90}

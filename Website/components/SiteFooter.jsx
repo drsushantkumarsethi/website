@@ -22,7 +22,10 @@ export default function SiteFooter() {
               </div>
               <div className="brand-text-col">
                 <span className="brand-name">{doctorData.doctor.fullName}</span>
-                <span className="brand-sub">GASTROENTEROLOGY, HEPATOLOGY, ENDOSCOPY &amp; LIVER TRANSPLANT</span>
+                <span className="brand-sub">
+                  <span className="brand-sub-part">GASTROENTEROLOGY, HEPATOLOGY, </span>
+                  <span className="brand-sub-part">ENDOSCOPY &amp; LIVER TRANSPLANT</span>
+                </span>
               </div>
             </Link>
 

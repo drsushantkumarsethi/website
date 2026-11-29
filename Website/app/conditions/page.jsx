@@ -56,8 +56,8 @@ export default function ConditionsPage() {
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <div className="meet-img-frame" style={{ maxWidth: '380px', width: '100%', borderRadius: '140px 20px 20px 20px' }}>
               <Image
-                src="/images/condition-ibs.jpg"
-                alt="Doctor consultation"
+                src="/images/conditions-hero-banner.jpg"
+                alt="Gastroenterology Consultation Suite & Care"
                 width={380}
                 height={260}
                 style={{ width: '100%', height: 'auto', display: 'block' }}
@@ -71,7 +71,7 @@ export default function ConditionsPage() {
                 textTransform: 'uppercase',
                 textAlign: 'center'
               }}>
-                ILLUSTRATIVE PHOTOGRAPHY • Pexels
+                CONSULTATION SUITE • ADVANCED DIGESTIVE CARE
               </div>
             </div>
           </div>

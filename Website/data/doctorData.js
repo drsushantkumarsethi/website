@@ -288,7 +288,7 @@ export const doctorData = {
       {
         slug: 'crohns-disease',
         number: '04',
-        image: '/images/condition-ibs.jpg',
+        image: '/images/condition-crohns.jpg',
         categoryTag: 'INFLAMMATORY BOWEL DISEASE',
         bodyCategory: 'Bowel',
         title: 'Crohn’s disease',
@@ -318,7 +318,7 @@ export const doctorData = {
       {
         slug: 'peptic-and-stomach-ulcers',
         number: '05',
-        image: '/images/condition-gerd.jpg',
+        image: '/images/condition-ulcers.jpg',
         categoryTag: 'STOMACH HEALTH',
         bodyCategory: 'Stomach',
         title: 'Peptic & stomach ulcers',
@@ -378,7 +378,7 @@ export const doctorData = {
       {
         slug: 'chronic-constipation',
         number: '07',
-        image: '/images/condition-ibs.jpg',
+        image: '/images/condition-constipation.jpg',
         categoryTag: 'BOWEL HEALTH',
         bodyCategory: 'Bowel',
         title: 'Chronic constipation',
@@ -453,7 +453,7 @@ export const doctorData = {
       heroDoctor: '/images/dr-sushant-sethi-portrait.jpg',
       meetDoctor: '/images/apollo-consultation-chamber.jpg',
       doctorChair: '/images/apollo-consultation-chamber.jpg',
-      portraitUrl: '/images/dr-sushant-sethi.jpg',
+      portraitUrl: '/images/dr-sushant-sethi-portrait.jpg',
       clinicInteriorUrl: '/images/clinic-consultation-chamber.jpg',
       apolloExterior: '/images/apollo-hospital-exterior.jpg',
       apolloChamber: '/images/apollo-consultation-chamber.jpg',
