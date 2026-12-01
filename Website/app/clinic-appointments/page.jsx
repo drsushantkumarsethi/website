@@ -112,7 +112,7 @@ Thank you.`;
             gap: '20px'
           }}>
             <Image
-              src="/images/apollo-consultation-chamber.jpg"
+              src="/images/dr-sushant-sethi-portrait.jpg"
               alt={doctorData.doctor.fullName}
               width={70}
               height={70}

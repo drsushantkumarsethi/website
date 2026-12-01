@@ -46,15 +46,15 @@ export default function TheDoctorPage() {
               </p>
             </div>
 
-            {/* Doctor Photo Outside Apollo Hospital with Card Placed CLEANLY BELOW */}
+            {/* Real Patient Consultation Photo with Card Placed CLEANLY BELOW */}
             <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <div className="doctor-header-card" style={{ maxWidth: '380px', width: '100%' }}>
+              <div className="doctor-header-card" style={{ maxWidth: '400px', width: '100%' }}>
                 <div className="doctor-header-img-frame">
                   <Image
-                    src="/images/apollo-hospital-exterior.jpg"
-                    alt={`${doctorData.doctor.fullName} at Apollo Hospitals Bhubaneswar`}
-                    width={380}
-                    height={320}
+                    src="/images/clinic-patient-consultation.jpg"
+                    alt={`${doctorData.doctor.fullName} consulting with a patient at the clinical chamber`}
+                    width={400}
+                    height={265}
                     className="doctor-header-img"
                     priority
                   />
@@ -71,7 +71,7 @@ export default function TheDoctorPage() {
                     </div>
                   </div>
                   <div className="doctor-caption-loc">
-                    APOLLO HOSPITALS BHUBANESWAR • OPD &amp; ENDOSCOPY SUITE
+                    APOLLO HOSPITALS BHUBANESWAR • OUTPATIENT CONSULTATION
                   </div>
                 </div>
               </div>
@@ -196,31 +196,15 @@ export default function TheDoctorPage() {
                 ))}
               </div>
 
-              {/* Real Facility Photos (Zero Repetition - Clinic Chamber & Diagnostics Lab) */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginTop: '30px' }}>
+              {/* Real Facility Photo (Zero Repetition - Diagnostic Laboratory) */}
+              <div style={{ marginTop: '30px', maxWidth: '460px' }}>
                 <div style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--color-border)', backgroundColor: '#ffffff', boxShadow: '0 4px 16px rgba(10, 27, 63, 0.05)' }}>
-                  <div style={{ position: 'relative', width: '100%', height: '180px' }}>
-                    <Image
-                      src="/images/clinic-consultation-chamber.jpg"
-                      alt="Dr. Sethi at Clinic Consultation Chamber"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 400px"
-                      style={{ objectFit: 'cover' }}
-                    />
-                  </div>
-                  <div style={{ padding: '12px 16px', fontSize: '0.84rem', fontWeight: 600, color: 'var(--color-heading)' }}>
-                    Clinic Consultation Chamber
-                    <div style={{ fontSize: '0.76rem', color: 'var(--color-text-muted)', fontWeight: 400 }}>Evening consultation chamber in Bhubaneswar</div>
-                  </div>
-                </div>
-
-                <div style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--color-border)', backgroundColor: '#ffffff', boxShadow: '0 4px 16px rgba(10, 27, 63, 0.05)' }}>
-                  <div style={{ position: 'relative', width: '100%', height: '180px' }}>
+                  <div style={{ position: 'relative', width: '100%', height: '240px' }}>
                     <Image
                       src="/images/clinic-diagnostics-lab.jpg"
                       alt="Comprehensive Diagnostic Laboratory"
                       fill
-                      sizes="(max-width: 768px) 100vw, 400px"
+                      sizes="(max-width: 768px) 100vw, 460px"
                       style={{ objectFit: 'cover' }}
                     />
                   </div>

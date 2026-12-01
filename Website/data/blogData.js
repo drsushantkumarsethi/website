@@ -185,7 +185,10 @@ export const blogPosts = [
         paragraphs: [
           'An Upper Gastrointestinal Endoscopy (also known as an esophagogastroduodenoscopy or EGD) is an outpatient diagnostic procedure that allows a specialist gastroenterologist to directly visualize the mucosal lining of the upper digestive tract.',
           'Using a slender, flexible tube fitted with a high-definition video camera and LED illumination, the clinician guides the scope through the mouth, throat, esophagus, stomach, and into the duodenum.'
-        ]
+        ],
+        image: '/images/endoscopy-procedure-live-sethi.jpg',
+        imageAlt: 'Dr. Sushant Kumar Sethi performing an Upper GI Endoscopy in the endoscopy suite with real-time mucosal visualization on screen',
+        imageCaption: 'Dr. Sushant Kumar Sethi performing a diagnostic Upper GI Endoscopy using high-definition video endoscopy with real-time mucosal display.'
       },
       {
         heading: 'What the Gastroenterologist Examines',
@@ -213,7 +216,10 @@ export const blogPosts = [
           'While upper GI endoscopy is a routine and safe day-care procedure, all medical investigations carry standard considerations that patients should discuss before providing informed consent.',
           'Common temporary discomforts include a mild sore throat for 24 hours, a feeling of abdominal bloating or fullness from air insufflation, and transient drowsiness if conscious sedation is administered (requiring an adult attendant to accompany you home).',
           'Uncommon and rare complications include minor bleeding at the biopsy site (which almost always stops spontaneously), allergic reactions to sedative medications, aspiration of gastric fluid, or very rarely, a small tear (perforation) in the esophageal or gastric wall.'
-        ]
+        ],
+        image: '/images/endoscopy-suite-team-monitor.jpg',
+        imageAlt: 'Clinical endoscopy team monitoring live high-definition upper GI imaging during an outpatient endoscopy procedure',
+        imageCaption: 'Endoscopy clinical team monitoring real-time upper GI imaging, patient comfort, and procedural safety in the endoscopy suite.'
       }
     ],
     faqs: [
