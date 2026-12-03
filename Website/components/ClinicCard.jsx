@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { formatClinicAddress } from '../utils/dataHelpers';
 import { useAppointment } from './AppointmentContext';
-import { MapPin, Calendar, Clock, ExternalLink, ShieldCheck, Phone } from 'lucide-react';
+import { MapPin, Calendar, Clock, ExternalLink, ShieldCheck, Phone, MessageCircle } from 'lucide-react';
 
 export default function ClinicCard({ clinic, onBookAtClinic }) {
   const { openBooking } = useAppointment();
@@ -83,14 +83,35 @@ export default function ClinicCard({ clinic, onBookAtClinic }) {
           </div>
         </div>
 
-        {/* Phone Contact */}
+        {/* Phone & WhatsApp Booking */}
         <div className="clinic-detail-item">
           <Phone size={18} className="clinic-icon" aria-hidden="true" />
           <div>
-            <span className="clinic-item-label">Direct Coordination Desk</span>
-            <p className="clinic-address-text">
-              <a href={`tel:${(clinic.phone || '+91 91246 60465').replace(/\s+/g, '')}`} style={{ color: 'var(--color-navy)', fontWeight: 600 }}>
-                {clinic.phone || '+91 91246 60465'}
+            <span className="clinic-item-label">Booking &amp; WhatsApp Desk</span>
+            <p className="clinic-address-text" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+              <a href={`tel:${(clinic.phone || '+917683931235').replace(/\s+/g, '')}`} style={{ color: 'var(--color-navy)', fontWeight: 700 }}>
+                {clinic.phone || '+91 76839 31235'}
+              </a>
+              <a
+                href={`https://wa.me/${clinic.whatsapp || (clinic.id === 'apollo-hospital' ? '918093685878' : '917683931235')}?text=${encodeURIComponent(`Hello, I would like to book a consultation with Dr. Sushant Kumar Sethi at ${clinic.name}.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  color: '#15803d',
+                  background: '#f0fdf4',
+                  border: '1px solid #bbf7d0',
+                  padding: '2px 8px',
+                  borderRadius: '9999px',
+                  textDecoration: 'none'
+                }}
+              >
+                <MessageCircle size={12} />
+                <span>WhatsApp Booking</span>
               </a>
             </p>
           </div>

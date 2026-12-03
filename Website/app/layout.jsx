@@ -70,7 +70,7 @@ const jsonLd = {
       name: 'Dr. Sushant Kumar Sethi',
       url: 'https://drsushantkumarsethi.com',
       image: 'https://drsushantkumarsethi.com/images/apollo-consultation-chamber.jpg',
-      telephone: '+91 91246 60465',
+      telephone: ['+91 80936 85878', '+91 76839 31235'],
       email: 'drsushantkumarsethi@gmail.com',
       medicalSpecialty: [
         'https://schema.org/Gastroenterology',
@@ -113,7 +113,7 @@ const jsonLd = {
       '@id': 'https://drsushantkumarsethi.com/#clinic',
       name: 'Dr. Sushant Kumar Sethi - Apollo Hospitals OPD & Evening Clinic',
       url: 'https://drsushantkumarsethi.com',
-      telephone: '+91 91246 60465',
+      telephone: ['+91 80936 85878', '+91 76839 31235'],
       priceRange: '₹₹',
       openingHoursSpecification: [
         {

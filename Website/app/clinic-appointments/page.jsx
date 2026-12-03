@@ -10,6 +10,7 @@ import { MedicalEcgLine, HepaticCellLattice, MedicalCrossSparkle } from '../../c
 export default function ClinicAppointmentsPage() {
   const [selectedDay, setSelectedDay] = useState(21);
   const [selectedTime, setSelectedTime] = useState('10:30');
+  const [preferredLocation, setPreferredLocation] = useState('Apollo Hospitals, Bhubaneswar (10:00 AM – 5:00 PM)');
   const [fullName, setFullName] = useState('');
   const [contactNumber, setContactNumber] = useState('');
   const [reasonForVisit, setReasonForVisit] = useState('Acid Reflux & GERD Management');
@@ -17,6 +18,10 @@ export default function ClinicAppointmentsPage() {
   const [agreed, setAgreed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  const isClinicLocation = preferredLocation.toLowerCase().includes('clinic');
+  const activeDeskPhone = isClinicLocation ? '+91 76839 31235' : '+91 80936 85878';
+  const activeDeskWa = isClinicLocation ? '917683931235' : '918093685878';
 
   // Calendar days grid for November 2026 (starts Sunday, Nov 1)
   const daysInMonth = Array.from({ length: 30 }, (_, i) => i + 1);
@@ -50,7 +55,7 @@ Contact Phone: ${contactNumber}
 Clinical Focus / Concern: ${finalReason}
 Preferred Date: ${selectedDay} November 2026
 Preferred Time: ${selectedTime}
-Location: Bhubaneswar, Odisha
+Location: ${preferredLocation}
 
 Thank you.`;
 
@@ -142,12 +147,22 @@ Thank you.`;
                 <h3 style={{ fontSize: '1.8rem', color: 'var(--color-heading)', marginBottom: '8px' }}>
                   Consultation Request Registered
                 </h3>
-                <p style={{ color: 'var(--color-text-body)', marginBottom: '24px' }}>
-                  Thank you, <strong>{fullName}</strong>. Your preferred consultation on <strong>{selectedDay} November 2026</strong> at <strong>{selectedTime}</strong> has been received. Our clinic desk will call you at <strong>{contactNumber}</strong> to confirm your slot.
+                <p style={{ color: 'var(--color-text-body)', marginBottom: '20px' }}>
+                  Thank you, <strong>{fullName}</strong>. Your preferred consultation at <strong>{preferredLocation}</strong> on <strong>{selectedDay} November 2026</strong> at <strong>{selectedTime}</strong> has been received. Our coordination desk will call you at <strong>{contactNumber}</strong> to confirm your slot.
                 </p>
-                <button onClick={() => setSubmitted(false)} className="btn btn-secondary">
-                  Choose another slot
-                </button>
+                <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                  <a
+                    href={`https://wa.me/${activeDeskWa}?text=${encodeURIComponent(`Hello, I would like to book an appointment with Dr. Sushant Kumar Sethi at ${preferredLocation}.\nName: ${fullName}\nPhone: ${contactNumber}\nConcern: ${reasonForVisit === 'Other' ? customReasonText : reasonForVisit}\nDate: ${selectedDay} November 2026 at ${selectedTime}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Send on WhatsApp ({activeDeskPhone}) ↗
+                  </a>
+                  <button onClick={() => setSubmitted(false)} className="btn btn-secondary">
+                    Choose another slot
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -351,6 +366,32 @@ Thank you.`;
                     </div>
                   </div>
 
+                  {/* Preferred Location */}
+                  <div style={{ marginBottom: '20px' }}>
+                    <label style={{ display: 'block', fontSize: '0.76rem', color: 'var(--color-text-light)', marginBottom: '4px' }}>
+                      Consultation Location &amp; Timings *
+                    </label>
+                    <select
+                      value={preferredLocation}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setPreferredLocation(val);
+                        setSelectedTime(val.toLowerCase().includes('clinic') ? '18:30' : '10:30');
+                      }}
+                      style={{
+                        width: '100%',
+                        padding: '10px 14px',
+                        border: '1px solid var(--color-border)',
+                        borderRadius: '6px',
+                        fontSize: '0.9rem',
+                        backgroundColor: '#ffffff'
+                      }}
+                    >
+                      <option value="Apollo Hospitals, Bhubaneswar (10:00 AM – 5:00 PM)">Apollo Hospitals, Bhubaneswar — Mon–Sat: 10:00 AM – 5:00 PM (+91 80936 85878)</option>
+                      <option value="Dr. Sushant Sethi Clinic & Diagnostics (6:30 PM – 8:30 PM)">Evening Clinic &amp; Diagnostics — Mon–Sat: 6:30 PM – 8:30 PM (+91 76839 31235)</option>
+                    </select>
+                  </div>
+
                   {/* Reason for Visit Dropdown + Dynamic Other Field */}
                   <div style={{ marginBottom: '20px' }}>
                     <label style={{ display: 'block', fontSize: '0.76rem', color: 'var(--color-text-light)', marginBottom: '4px' }}>
@@ -483,13 +524,20 @@ Thank you.`;
               backgroundColor: '#ffffff',
               marginBottom: '20px'
             }}>
-              <div style={{ fontWeight: 600, fontSize: '0.84rem', color: 'var(--color-heading)', marginBottom: '6px' }}>
-                Practice Locations &amp; Timings
+              <div style={{ fontWeight: 600, fontSize: '0.84rem', color: 'var(--color-heading)', marginBottom: '8px' }}>
+                Hospital &amp; Clinic Booking Desks
               </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--color-text-body)', lineHeight: 1.5 }}>
-                • <strong>Hospital OPD (Apollo):</strong> Mon–Sat: 10:00 AM – 5:00 PM<br />
-                • <strong>Evening Clinic:</strong> Mon–Sat: 6:30 PM – 8:30 PM<br />
-                • <strong>Helpline:</strong> <a href={`tel:${doctorData.contact.phone.replace(/\s+/g, '')}`} style={{ color: 'var(--color-navy)', fontWeight: 600 }}>{doctorData.contact.phone}</a>
+              <div style={{ fontSize: '0.8rem', color: 'var(--color-text-body)', lineHeight: 1.65 }}>
+                <div style={{ marginBottom: '8px', paddingBottom: '8px', borderBottom: '1px solid #f1f5f9' }}>
+                  <strong>Apollo Hospitals OPD:</strong> Mon–Sat: 10:00 AM – 5:00 PM<br />
+                  Call / WhatsApp: <a href="tel:+918093685878" style={{ color: 'var(--color-navy)', fontWeight: 700 }}>+91 80936 85878</a>{' '}
+                  (<a href="https://wa.me/918093685878" target="_blank" rel="noopener noreferrer" style={{ color: '#15803d', fontWeight: 700, textDecoration: 'underline' }}>WhatsApp Hospital</a>)
+                </div>
+                <div>
+                  <strong>Evening Clinic:</strong> Mon–Sat: 6:30 PM – 8:30 PM<br />
+                  Call / WhatsApp: <a href="tel:+917683931235" style={{ color: 'var(--color-navy)', fontWeight: 700 }}>+91 76839 31235</a>{' '}
+                  (<a href="https://wa.me/917683931235" target="_blank" rel="noopener noreferrer" style={{ color: '#15803d', fontWeight: 700, textDecoration: 'underline' }}>WhatsApp Clinic</a>)
+                </div>
               </div>
             </div>
 

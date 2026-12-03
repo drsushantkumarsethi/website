@@ -501,7 +501,7 @@ export default function HomePage() {
                   border: '1px solid #c7d8b8',
                   padding: '10px 14px',
                   borderRadius: '8px',
-                  marginBottom: '18px'
+                  marginBottom: '14px'
                 }}>
                   <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', fontWeight: 700, color: '#354d1d' }}>
                     Hospital Consultation Hours
@@ -511,6 +511,17 @@ export default function HomePage() {
                   </div>
                   <div style={{ fontSize: '0.78rem', color: 'var(--color-text-body)', marginTop: '2px' }}>
                     Endoscopy, Colonoscopy, EUS, ERCP &amp; OPD
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--color-heading)', marginTop: '6px', paddingTop: '6px', borderTop: '1px dashed rgba(40,54,24,0.2)', display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+                    <span><strong>Booking Call:</strong> <a href="tel:+918093685878" style={{ color: '#0e204d', fontWeight: 700 }}>+91 80936 85878</a></span>
+                    <a
+                      href={`https://wa.me/918093685878?text=${encodeURIComponent('Hello Apollo Hospitals Desk, I would like to book a consultation with Dr. Sushant Kumar Sethi.')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: '#15803d', fontWeight: 700, textDecoration: 'underline' }}
+                    >
+                      WhatsApp Hospital ↗
+                    </a>
                   </div>
                 </div>
                 <button
@@ -567,7 +578,7 @@ export default function HomePage() {
                   border: '1px solid #c7d8b8',
                   padding: '10px 14px',
                   borderRadius: '8px',
-                  marginBottom: '18px'
+                  marginBottom: '14px'
                 }}>
                   <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', fontWeight: 700, color: '#354d1d' }}>
                     Clinic Consultation Hours
@@ -577,6 +588,17 @@ export default function HomePage() {
                   </div>
                   <div style={{ fontSize: '0.78rem', color: 'var(--color-text-body)', marginTop: '2px' }}>
                     Consultations &amp; comprehensive diagnostics
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--color-heading)', marginTop: '6px', paddingTop: '6px', borderTop: '1px dashed rgba(40,54,24,0.2)', display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+                    <span><strong>Booking Call:</strong> <a href="tel:+917683931235" style={{ color: '#0e204d', fontWeight: 700 }}>+91 76839 31235</a></span>
+                    <a
+                      href={`https://wa.me/917683931235?text=${encodeURIComponent('Hello Dr. Sushant Kumar Sethi Clinic, I would like to book an evening clinic consultation.')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: '#15803d', fontWeight: 700, textDecoration: 'underline' }}
+                    >
+                      WhatsApp Clinic ↗
+                    </a>
                   </div>
                 </div>
                 <button

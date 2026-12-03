@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { doctorData } from '../data/doctorData';
-import { X, Calendar, CheckCircle2, AlertTriangle, ShieldCheck, Clock, MapPin, User, Phone, FileText, Edit3 } from 'lucide-react';
+import { X, Calendar, CheckCircle2, AlertTriangle, ShieldCheck, Clock, MapPin, User, Phone, FileText, Edit3, MessageCircle } from 'lucide-react';
 
 const defaultServices = [
   'General Gastroenterology Consultation',
@@ -58,7 +58,11 @@ export default function AppointmentModal({
 
   const clinicsList = doctorData?.clinics && doctorData.clinics.length > 0
     ? doctorData.clinics
-    : [{ id: 'bhubaneswar-main', name: 'Dr. Sethi Consultation Clinic', city: 'Bhubaneswar' }];
+    : [{ id: 'apollo-hospital', name: 'Apollo Hospitals, Bhubaneswar', city: 'Bhubaneswar', phone: '+91 80936 85878', whatsapp: '918093685878' }];
+
+  const selectedClinicObj = clinicsList.find(c => c.id === formData.preferredLocation) || clinicsList[0];
+  const selectedBookingPhone = selectedClinicObj?.phone || (selectedClinicObj?.id === 'clinic-chamber' ? '+91 76839 31235' : '+91 80936 85878');
+  const selectedWhatsappNum = selectedClinicObj?.whatsapp || (selectedClinicObj?.id === 'clinic-chamber' ? '917683931235' : '918093685878');
 
   const baseServices = (doctorData?.services && doctorData.services.length > 0)
     ? doctorData.services.map(s => s.title || s)
@@ -190,7 +194,17 @@ Submitted via Dr. Sushant Kumar Sethi Consultation Desk`;
                 </ul>
               </div>
 
-              <div className="modal-actions-success" style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
+              <div className="modal-actions-success" style={{ display: 'flex', gap: '12px', marginTop: '24px', flexWrap: 'wrap' }}>
+                <a
+                  href={`https://wa.me/${selectedWhatsappNum}?text=${encodeURIComponent(`Hello, I would like to book an appointment with Dr. Sushant Kumar Sethi at ${selectedClinicObj?.name || 'your center'}.\nName: ${formData.fullName}\nPhone: ${formData.phone}\nConcern: ${submittedService || formData.serviceArea}\nPreferred Date: ${formData.preferredDate || 'Earliest Available'}\nPreferred Time: ${formData.preferredTime}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-full"
+                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: '#15803d', borderColor: '#bbf7d0', background: '#f0fdf4' }}
+                >
+                  <MessageCircle size={16} />
+                  <span>Send via WhatsApp ({selectedBookingPhone})</span>
+                </a>
                 <button type="button" onClick={handleReset} className="btn btn-primary btn-full">
                   <span>Done</span>
                 </button>
@@ -261,7 +275,14 @@ Submitted via Dr. Sushant Kumar Sethi Consultation Desk`;
                   <select
                     id="clinic-select"
                     value={formData.preferredLocation}
-                    onChange={(e) => setFormData({ ...formData, preferredLocation: e.target.value })}
+                    onChange={(e) => {
+                      const loc = e.target.value;
+                      setFormData({
+                        ...formData,
+                        preferredLocation: loc,
+                        preferredTime: loc === 'clinic-chamber' ? 'Evening Clinic (6:30 PM - 8:30 PM)' : 'Morning (10:00 AM - 1:00 PM)'
+                      });
+                    }}
                     className="form-select"
                   >
                     {clinicsList.map((clinic) => (
@@ -270,6 +291,33 @@ Submitted via Dr. Sushant Kumar Sethi Consultation Desk`;
                       </option>
                     ))}
                   </select>
+                  <div style={{
+                    marginTop: '8px',
+                    padding: '10px 12px',
+                    borderRadius: '8px',
+                    background: '#f7faf4',
+                    border: '1px solid #d8e5cb',
+                    fontSize: '0.78rem',
+                    color: '#283618',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '10px',
+                    alignItems: 'center',
+                    justifyContent: 'space-between'
+                  }}>
+                    <span>
+                      <strong>Direct Desk:</strong> <a href={`tel:${selectedBookingPhone.replace(/\s+/g, '')}`} style={{ color: '#0e204d', fontWeight: 700 }}>{selectedBookingPhone}</a>
+                    </span>
+                    <a
+                      href={`https://wa.me/${selectedWhatsappNum}?text=${encodeURIComponent(`Hello, I would like to enquire about booking a consultation with Dr. Sushant Kumar Sethi at ${selectedClinicObj?.name || 'your desk'}.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#15803d', fontWeight: 700, textDecoration: 'none' }}
+                    >
+                      <MessageCircle size={13} />
+                      <span>WhatsApp Desk</span>
+                    </a>
+                  </div>
                 </div>
 
                 {/* Clinical Area */}
@@ -343,9 +391,9 @@ Submitted via Dr. Sushant Kumar Sethi Consultation Desk`;
                     onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
                     className="form-select"
                   >
-                    <option value="Morning (10:00 AM - 1:00 PM)">Morning (10:00 AM - 1:00 PM)</option>
-                    <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
-                    <option value="Evening (5:30 PM - 8:00 PM)">Evening (5:30 PM - 8:00 PM)</option>
+                    <option value="Morning (10:00 AM - 1:00 PM)">Hospital Morning (10:00 AM - 1:00 PM)</option>
+                    <option value="Afternoon (2:00 PM - 5:00 PM)">Hospital Afternoon (2:00 PM - 5:00 PM)</option>
+                    <option value="Evening Clinic (6:30 PM - 8:30 PM)">Evening Clinic (6:30 PM - 8:30 PM)</option>
                   </select>
                 </div>
               </div>

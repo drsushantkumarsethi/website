@@ -35,35 +35,42 @@ export default function SiteHeader() {
 
   return (
     <>
-      {/* Top Clinical Announcement Strip - Hospital & Clinic Timings */}
+      {/* Top Clinical Announcement Strip - Hospital & Clinic Bookings & Timings */}
       <div className="header-top-bar" role="region" aria-label="Clinical Notice">
         <div className="container header-top-inner">
           <div className="header-top-left">
-            <span className="topbar-badge">Appointments &amp; Helpline</span>
-            <a href={`tel:${doctorData.contact.phone.replace(/\s+/g, '')}`} className="topbar-item">
+            <span className="topbar-badge">Booking &amp; Timings</span>
+            <a href="tel:+918093685878" className="topbar-item" title="Apollo Hospitals Booking & OPD">
               <Phone size={12} className="topbar-icon" />
-              <span>Direct: {doctorData.contact.phone}</span>
+              <span>Hospital: +91 80936 85878 (10 AM–5 PM)</span>
             </a>
             <span className="topbar-sep">•</span>
-            <span className="topbar-item" title="Hospital OPD at Apollo Hospitals">
+            <a href="tel:+917683931235" className="topbar-item" title="Evening Clinic Booking">
               <Clock size={12} className="topbar-icon" />
-              <span>Hospital: 10:00 AM - 5:00 PM</span>
-            </span>
-            <span className="topbar-sep">•</span>
-            <span className="topbar-item" title="Evening Clinic Timings">
-              <Clock size={12} className="topbar-icon" />
-              <span>Clinic: 6:30 PM - 8:30 PM</span>
-            </span>
+              <span>Clinic: +91 76839 31235 (6:30 PM–8:30 PM)</span>
+            </a>
           </div>
           <div className="header-top-right">
             <a
-              href={`https://wa.me/919124660465?text=${encodeURIComponent('Hello Dr. Sushant Kumar Sethi Clinic, I would like to enquire about a consultation.')}`}
+              href={`https://wa.me/918093685878?text=${encodeURIComponent('Hello Apollo Hospitals Desk, I would like to book a consultation with Dr. Sushant Kumar Sethi.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="topbar-whatsapp"
+              title="Hospital WhatsApp Booking (+91 80936 85878)"
             >
               <MessageCircle size={13} />
-              <span>WhatsApp Chat</span>
+              <span>Hospital WA</span>
+            </a>
+            <span className="topbar-sep">|</span>
+            <a
+              href={`https://wa.me/917683931235?text=${encodeURIComponent('Hello Dr. Sushant Kumar Sethi Clinic, I would like to book an evening clinic consultation.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="topbar-whatsapp"
+              title="Clinic WhatsApp Booking (+91 76839 31235)"
+            >
+              <MessageCircle size={13} />
+              <span>Clinic WA</span>
             </a>
             <span className="topbar-sep">|</span>
             <Link href="/locations" className="topbar-link">
@@ -175,12 +182,20 @@ export default function SiteHeader() {
                 <span className="arrow-icon">↗</span>
               </button>
               <a
-                href={`tel:${doctorData.contact.phone.replace(/\s+/g, '')}`}
+                href="tel:+918093685878"
                 className="btn btn-secondary btn-full"
                 style={{ textAlign: 'center' }}
               >
                 <Phone size={14} style={{ display: 'inline', marginRight: '6px' }} />
-                <span>Call {doctorData.contact.phone}</span>
+                <span>Hospital Booking: +91 80936 85878</span>
+              </a>
+              <a
+                href="tel:+917683931235"
+                className="btn btn-secondary btn-full"
+                style={{ textAlign: 'center' }}
+              >
+                <Phone size={14} style={{ display: 'inline', marginRight: '6px' }} />
+                <span>Clinic Booking: +91 76839 31235</span>
               </a>
             </div>
           </div>
@@ -190,21 +205,29 @@ export default function SiteHeader() {
       {/* Sticky Mobile Quick Action Bar (Visible only on mobile <= 768px) */}
       <nav className="mobile-bottom-bar" aria-label="Mobile quick actions">
         <a
-          href={`tel:${doctorData.contact.phone.replace(/\s+/g, '')}`}
+          href="tel:+918093685878"
           className="mobile-bar-btn mobile-bar-call"
-          aria-label="Call Doctor Consultation Desk"
+          aria-label="Call Hospital Booking Desk"
         >
-          <Phone size={18} />
-          <span>Call Now</span>
+          <Phone size={16} />
+          <span>Hospital</span>
         </a>
         <a
-          href={`https://wa.me/919124660465?text=${encodeURIComponent('Hello Dr. Sushant Kumar Sethi Clinic, I would like to enquire about a consultation.')}`}
+          href="tel:+917683931235"
+          className="mobile-bar-btn mobile-bar-call"
+          aria-label="Call Clinic Booking Desk"
+        >
+          <Phone size={16} />
+          <span>Clinic</span>
+        </a>
+        <a
+          href={`https://wa.me/917683931235?text=${encodeURIComponent('Hello Dr. Sushant Kumar Sethi Clinic, I would like to enquire about a consultation.')}`}
           target="_blank"
           rel="noopener noreferrer"
           className="mobile-bar-btn mobile-bar-whatsapp"
-          aria-label="Chat on WhatsApp"
+          aria-label="WhatsApp Clinic Desk"
         >
-          <MessageCircle size={18} />
+          <MessageCircle size={16} />
           <span>WhatsApp</span>
         </a>
         <button

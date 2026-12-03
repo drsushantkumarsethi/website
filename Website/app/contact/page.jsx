@@ -279,9 +279,9 @@ export default function ContactPage() {
                         fontSize: '0.92rem'
                       }}
                     >
-                      <option value="Morning (10:00 AM - 1:00 PM)">Morning (10:00 AM - 1:00 PM)</option>
-                      <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
-                      <option value="Evening (5:30 PM - 8:00 PM)">Evening (5:30 PM - 8:00 PM)</option>
+                      <option value="Morning (10:00 AM - 1:00 PM)">Hospital Morning (10:00 AM - 1:00 PM)</option>
+                      <option value="Afternoon (2:00 PM - 5:00 PM)">Hospital Afternoon (2:00 PM - 5:00 PM)</option>
+                      <option value="Evening Clinic (6:30 PM - 8:30 PM)">Evening Clinic (6:30 PM - 8:30 PM)</option>
                     </select>
                   </div>
                 </div>
@@ -343,17 +343,35 @@ export default function ContactPage() {
               </div>
 
               <div style={{ marginBottom: '20px' }}>
-                <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-light)', marginBottom: '4px' }}>
-                  Professional enquiries &amp; Appointments
+                <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-text-light)', marginBottom: '8px' }}>
+                  Booking &amp; WhatsApp Consultation Desks
                 </div>
-                <a
-                  href={`tel:${doctorData.contact.phone.replace(/\s+/g, '')}`}
-                  className="link-with-arrow"
-                  style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--color-primary)' }}
-                >
-                  <span>{doctorData.contact.phone}</span>
-                  <span className="arrow-icon">↗</span>
-                </a>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <div style={{ padding: '10px 12px', borderRadius: '8px', background: '#ffffff', border: '1px solid var(--color-border-light)' }}>
+                    <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#354d1d', textTransform: 'uppercase' }}>Hospital Desk (Apollo Hospitals)</div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px', flexWrap: 'wrap', gap: '8px' }}>
+                      <a href="tel:+918093685878" className="link-with-arrow" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                        <span>+91 80936 85878</span>
+                        <span className="arrow-icon">↗</span>
+                      </a>
+                      <a href="https://wa.me/918093685878" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#15803d', textDecoration: 'underline' }}>
+                        WhatsApp Hospital ↗
+                      </a>
+                    </div>
+                  </div>
+                  <div style={{ padding: '10px 12px', borderRadius: '8px', background: '#ffffff', border: '1px solid var(--color-border-light)' }}>
+                    <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#354d1d', textTransform: 'uppercase' }}>Evening Clinic Desk</div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px', flexWrap: 'wrap', gap: '8px' }}>
+                      <a href="tel:+917683931235" className="link-with-arrow" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                        <span>+91 76839 31235</span>
+                        <span className="arrow-icon">↗</span>
+                      </a>
+                      <a href="https://wa.me/917683931235" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#15803d', textDecoration: 'underline' }}>
+                        WhatsApp Clinic ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div style={{ marginBottom: '20px' }}>

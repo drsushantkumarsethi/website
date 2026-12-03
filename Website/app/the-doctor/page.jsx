@@ -71,7 +71,7 @@ export default function TheDoctorPage() {
                     </div>
                   </div>
                   <div className="doctor-caption-loc">
-                    APOLLO HOSPITALS BHUBANESWAR • OUTPATIENT CONSULTATION
+                    CLINIC CHAMBER &amp; APOLLO HOSPITALS • BHUBANESWAR
                   </div>
                 </div>
               </div>

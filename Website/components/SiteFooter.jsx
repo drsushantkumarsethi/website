@@ -91,18 +91,25 @@ export default function SiteFooter() {
             <div className="contact-doctor-name">{doctorData.doctor.fullName}</div>
             <div className="contact-doctor-title">{doctorData.doctor.primaryTitle}</div>
 
-            <div className="contact-sub-label">Professional enquiries &amp; Appointments</div>
-            <div>
+            <div className="contact-sub-label">Booking &amp; WhatsApp Desks</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '6px' }}>
               <a
-                href={`tel:${doctorData.contact.phone.replace(/\s+/g, '')}`}
+                href="tel:+918093685878"
                 className="contact-phone-link link-with-arrow"
               >
-                <span>{doctorData.contact.phone}</span>
+                <span>Hospital: +91 80936 85878</span>
+                <span className="arrow-icon">↗</span>
+              </a>
+              <a
+                href="tel:+917683931235"
+                className="contact-phone-link link-with-arrow"
+              >
+                <span>Clinic: +91 76839 31235</span>
                 <span className="arrow-icon">↗</span>
               </a>
             </div>
 
-            <div style={{ marginTop: '10px', marginBottom: '16px' }}>
+            <div style={{ marginTop: '10px', marginBottom: '16px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={() => openBooking('General Consultation')}
@@ -114,10 +121,12 @@ export default function SiteFooter() {
             </div>
 
             <div className="contact-note-card">
-              <strong className="contact-timings-title">Consultation Timings:</strong>
-              <div className="timing-line">• <strong>Hospital OPD:</strong> Mon – Sat: 10:00 AM – 5:00 PM (Apollo Hospitals)</div>
-              <div className="timing-line">• <strong>Evening Clinic:</strong> Mon – Sat: 6:30 PM – 8:30 PM (Clinic Chamber)</div>
-              <div className="timing-location">Bhubaneswar, Odisha • Ph: +91 91246 60465</div>
+              <strong className="contact-timings-title">Hospital &amp; Clinic Timings:</strong>
+              <div className="timing-line">• <strong>Apollo Hospitals OPD:</strong> Mon – Sat: 10:00 AM – 5:00 PM</div>
+              <div className="timing-line" style={{ paddingLeft: '10px', opacity: 0.9 }}>Booking &amp; WhatsApp: <a href="https://wa.me/918093685878" target="_blank" rel="noopener noreferrer" style={{ color: '#ffe8a3', textDecoration: 'underline' }}>+91 80936 85878</a></div>
+              <div className="timing-line" style={{ marginTop: '4px' }}>• <strong>Evening Clinic:</strong> Mon – Sat: 6:30 PM – 8:30 PM</div>
+              <div className="timing-line" style={{ paddingLeft: '10px', opacity: 0.9 }}>Booking &amp; WhatsApp: <a href="https://wa.me/917683931235" target="_blank" rel="noopener noreferrer" style={{ color: '#ffe8a3', textDecoration: 'underline' }}>+91 76839 31235</a></div>
+              <div className="timing-location" style={{ marginTop: '6px' }}>Bhubaneswar, Odisha</div>
             </div>
           </div>
         </div>

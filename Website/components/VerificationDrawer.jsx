@@ -54,10 +54,10 @@ export default function VerificationDrawer({ isOpen, onClose }) {
       location: 'doctorData.contact.verifiedInstagram'
     },
     {
-      fieldName: 'Official Clinic Phone',
-      currentValue: contact.phone || '+91 91246 60465',
+      fieldName: 'Official Clinic & Hospital Booking Numbers',
+      currentValue: `Clinic: ${contact.clinicPhone || '+91 76839 31235'} | Hospital: ${contact.hospitalPhone || '+91 80936 85878'}`,
       status: 'verified',
-      location: 'doctorData.contact.phone'
+      location: 'doctorData.contact'
     },
     {
       fieldName: 'Verified Clinic Locations',

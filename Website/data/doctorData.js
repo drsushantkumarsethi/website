@@ -36,6 +36,11 @@ export const doctorData = {
         institution: 'SCB Medical College, Cuttack'
       },
       {
+        year: '2002',
+        degree: 'Senior Resident',
+        institution: 'All India Institute of Medical Sciences (AIIMS), New Delhi'
+      },
+      {
         year: '2007',
         degree: 'DNB, Gastroenterology',
         institution: 'National Board of Examinations / Indraprastha Apollo Hospitals, New Delhi'
@@ -48,7 +53,7 @@ export const doctorData = {
     ],
     institutionalExperience: [
       {
-        locationTag: 'NEW DELHI',
+        locationTag: '2002 • NEW DELHI',
         institution: 'All India Institute of Medical Sciences',
         role: 'Senior Resident, Department of Gastroenterology & Human Nutrition'
       },
@@ -502,7 +507,7 @@ export const doctorData = {
       {
         id: 'faq-1',
         question: 'How do I request an appointment?',
-        answer: 'You can submit an appointment request directly through our online consultation form by selecting your preferred date and time, or by calling our clinical coordination desk at +91 91246 60465.'
+        answer: 'You can submit an appointment request directly through our online consultation form by selecting your preferred location and time, or reach our booking & WhatsApp desks: Hospital (+91 80936 85878, Mon–Sat 10:00 AM – 5:00 PM) and Evening Clinic (+91 76839 31235, Mon–Sat 6:30 PM – 8:30 PM).'
       },
       {
         id: 'faq-2',
@@ -536,11 +541,12 @@ export const doctorData = {
       hospital: 'Apollo Hospitals, Bhubaneswar',
       address: 'Apollo Hospitals, Sainik School Road, Unit 15, Bhubaneswar, Odisha 751005',
       city: 'Bhubaneswar',
-      phone: '+91 91246 60465',
+      phone: '+91 80936 85878',
+      whatsapp: '918093685878',
       timing: 'Monday – Saturday: 10:00 AM – 05:00 PM',
       consultationDays: 'Monday – Saturday',
-      consultationTimings: '10:00 AM – 05:00 PM (Hospital OPD)',
-      bookingInstructions: 'Hospital OPD consultations, advanced endoscopy, EUS & ERCP procedures. Prior token confirmation recommended.',
+      consultationTimings: 'Monday – Saturday: 10:00 AM – 05:00 PM (Hospital OPD)',
+      bookingInstructions: 'Hospital OPD consultations, advanced endoscopy, EUS & ERCP procedures. Booking & WhatsApp: +91 80936 85878.',
       image: '/images/apollo-hospital-exterior.jpg',
       chamberImage: '/images/apollo-consultation-chamber.jpg',
       mapsUrl: 'https://maps.google.com/?q=Apollo+Hospitals+Bhubaneswar',
@@ -554,11 +560,12 @@ export const doctorData = {
       hospital: 'Consultation Chamber',
       address: 'Bhubaneswar, Odisha',
       city: 'Bhubaneswar',
-      phone: '+91 91246 60465',
+      phone: '+91 76839 31235',
+      whatsapp: '917683931235',
       timing: 'Monday – Saturday: 06:30 PM – 08:30 PM',
       consultationDays: 'Monday – Saturday',
-      consultationTimings: '06:30 PM – 08:30 PM (Evening Clinic)',
-      bookingInstructions: 'Evening consultation & diagnostic evaluation. Prior appointment booking required.',
+      consultationTimings: 'Monday – Saturday: 06:30 PM – 08:30 PM (Evening Clinic)',
+      bookingInstructions: 'Evening consultation & diagnostic evaluation. Booking & WhatsApp: +91 76839 31235.',
       image: '/images/clinic-consultation-chamber.jpg',
       labImage: '/images/clinic-diagnostics-lab.jpg',
       mapsUrl: 'https://maps.google.com/?q=Bhubaneswar+Odisha',
@@ -611,7 +618,11 @@ export const doctorData = {
     }
   },
   contact: {
-    phone: '+91 91246 60465',
+    phone: '+91 76839 31235',
+    clinicPhone: '+91 76839 31235',
+    clinicWhatsapp: '917683931235',
+    hospitalPhone: '+91 80936 85878',
+    hospitalWhatsapp: '918093685878',
     email: 'drsushantkumarsethi@gmail.com',
     consultationEmail: 'drsushantkumarsethi@gmail.com',
     verifiedInstagram: 'https://www.instagram.com/drsushantkumarsethi/',
