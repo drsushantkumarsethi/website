@@ -2,6 +2,7 @@ import './globals.css';
 import { Quicksand, Roboto } from 'next/font/google';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+import SitePreloader from '../components/SitePreloader';
 import { AppointmentProvider } from '../components/AppointmentContext';
 import { doctorData } from '../data/doctorData';
 
@@ -159,6 +160,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <AppointmentProvider>
+          <SitePreloader />
           <div className="site-wrapper">
             <a href="#main-content" className="skip-link">
               Skip to main content

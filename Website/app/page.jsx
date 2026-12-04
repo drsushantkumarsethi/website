@@ -441,16 +441,22 @@ export default function HomePage() {
                 Separate Hospital &amp; Clinic Timings
               </h2>
               <p className="clinic-cta-sub" style={{ margin: 0 }}>
-                In-person consultations available at Apollo Hospitals (Morning/Afternoon) and Clinic Consultation Chamber (Evening).
+                In-person consultations available at Apollo Hospitals (10:00 AM – 5:00 PM) and Clinic Consultation Chamber (Morning 8:30 AM – 10:00 AM &amp; Evening 6:30 PM – 8:30 PM).
               </p>
             </div>
-            <div>
+            <div className="cta-call-buttons-group">
               <a
-                href={`tel:${doctorData.contact.phone.replace(/\s+/g, '')}`}
-                className="btn btn-secondary"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                href="tel:+918093685878"
+                className="btn btn-secondary cta-call-btn"
               >
-                <span>Call {doctorData.contact.phone}</span>
+                <span>Hospital: +91 80936 85878</span>
+                <span className="arrow-icon">↗</span>
+              </a>
+              <a
+                href="tel:+917683931235"
+                className="btn btn-primary cta-call-btn"
+              >
+                <span>Clinic: +91 76839 31235</span>
                 <span className="arrow-icon">↗</span>
               </a>
             </div>

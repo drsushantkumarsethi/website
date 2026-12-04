@@ -3224,3 +3224,275 @@ h1, h2, h3, h4, h5, h6, .heading-editorial {
     letter-spacing: 0.01em;
   }
 }
+
+/* ==========================================================================
+   EXTENDED FOOTER TIMINGS CARD (DESKTOP & TABLET FULL SPAN)
+   ========================================================================== */
+.footer-timings-extended {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 8px;
+  padding: 22px 26px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+}
+
+.footer-timings-extended-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-timings-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffe8a3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 232, 163, 0.12);
+  border: 1px solid rgba(255, 232, 163, 0.28);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.footer-timings-extended-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.footer-timing-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 700px) {
+  .footer-timings-extended {
+    padding: 18px 18px;
+  }
+  .footer-timings-extended-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* ==========================================================================
+   DUAL CALL BUTTONS GROUP (SIDE-BY-SIDE DESKTOP, STACKED MOBILE)
+   ========================================================================== */
+.cta-call-buttons-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.cta-call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .cta-call-buttons-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .cta-call-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   LUXURY 4-SECOND HD DOCTOR PRELOADER (SMOOTH BLUR-OUT TRANSITION)
+   ========================================================================== */
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, #fdfcf9 0%, #f4efe4 55%, #eae3d5 100%);
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter, transform;
+}
+
+.site-preloader.is-exiting {
+  opacity: 0;
+  filter: blur(22px);
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.preloader-backdrop-glow {
+  position: absolute;
+  width: min(560px, 85vw);
+  height: min(560px, 85vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(80, 111, 46, 0.1) 0%, rgba(14, 32, 77, 0.04) 45%, transparent 72%);
+  pointer-events: none;
+  animation: preloaderGlowPulse 3.6s ease-in-out infinite alternate;
+}
+
+.preloader-center-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 640px;
+  width: 100%;
+}
+
+.preloader-logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  animation: preloaderLogoEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.preloader-ring-pulse {
+  position: absolute;
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  border: 1px solid rgba(80, 111, 46, 0.28);
+  animation: preloaderRingExpand 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.preloader-logo-svg {
+  filter: drop-shadow(0 14px 32px rgba(40, 54, 24, 0.14));
+}
+
+.preloader-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: preloaderTextEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.preloader-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #466126;
+}
+
+.preloader-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  color: #081636;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.preloader-degrees {
+  font-family: var(--font-heading);
+  font-size: clamp(0.84rem, 1.5vw, 0.98rem);
+  font-weight: 600;
+  color: #3d5620;
+  margin-top: 2px;
+}
+
+.preloader-designation {
+  font-family: var(--font-heading);
+  font-size: clamp(0.92rem, 1.7vw, 1.08rem);
+  font-weight: 700;
+  color: #16264a;
+  margin-top: 4px;
+}
+
+.preloader-speciality {
+  font-size: clamp(0.78rem, 1.4vw, 0.9rem);
+  font-weight: 500;
+  color: #4b5563;
+  max-width: 520px;
+  line-height: 1.45;
+}
+
+.preloader-progress-track {
+  width: min(220px, 60vw);
+  height: 2px;
+  background: rgba(8, 22, 54, 0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 26px;
+}
+
+.preloader-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #506f2e 0%, #081636 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: preloaderProgressRun 3.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+@keyframes preloaderLogoEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes preloaderTextEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes preloaderGlowPulse {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes preloaderRingExpand {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+@keyframes preloaderProgressRun {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
