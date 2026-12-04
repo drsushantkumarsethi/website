@@ -124,7 +124,7 @@ export default function HomePage() {
           </div>
 
           <div className="hero-caption-sub">
-            SENIOR CLINICAL EXPERTISE, ACADEMIC LEADERSHIP.
+            CLINICAL EXPERTISE, ACADEMIC EXCELLENCE, ENDOSCOPIC PRECISION.
           </div>
 
           {/* Stats Bar Strip (IIGH Clinical Highlights) */}
@@ -238,7 +238,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="meet-caption-sub">
-                    25+ YEARS SENIOR CLINICAL EXPERTISE &amp; ACADEMIC LEADERSHIP
+                    25+ YEARS CLINICAL EXPERTISE, ACADEMIC EXCELLENCE &amp; ENDOSCOPIC PRECISION
                   </div>
                 </div>
               </div>
@@ -563,7 +563,7 @@ export default function HomePage() {
                   borderRadius: '4px',
                   textTransform: 'uppercase'
                 }}>
-                  Evening Clinic Chamber
+                  Clinic Consultation Chamber
                 </span>
               </div>
               <div style={{ padding: '24px' }}>
@@ -581,10 +581,13 @@ export default function HomePage() {
                   marginBottom: '14px'
                 }}>
                   <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', fontWeight: 700, color: '#354d1d' }}>
-                    Clinic Consultation Hours
+                    Clinic Consultation Hours (Mon – Sat)
                   </div>
-                  <div style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--color-heading)' }}>
-                    Monday – Saturday: 06:30 PM – 08:30 PM
+                  <div style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--color-heading)', marginTop: '2px' }}>
+                    Morning: 08:30 AM – 10:00 AM
+                  </div>
+                  <div style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--color-heading)' }}>
+                    Evening: 06:30 PM – 08:30 PM
                   </div>
                   <div style={{ fontSize: '0.78rem', color: 'var(--color-text-body)', marginTop: '2px' }}>
                     Consultations &amp; comprehensive diagnostics

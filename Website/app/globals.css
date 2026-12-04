@@ -542,6 +542,9 @@ h1, h2, h3, h4, h5, h6, .heading-editorial {
   gap: 60px;
   align-items: center;
 }
+.hero-grid > * {
+  min-width: 0;
+}
 .hero-sub-label {
   font-size: 0.76rem;
   font-weight: 600;
@@ -778,11 +781,19 @@ h1, h2, h3, h4, h5, h6, .heading-editorial {
   border-left: 4px solid var(--color-teal);
   border-radius: 10px;
   box-shadow: 0 4px 14px rgba(8, 22, 54, 0.05);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
 }
 .hero-caption-badge-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  min-width: 0;
+}
+.hero-caption-badge-row > div {
+  min-width: 0;
+  flex: 1;
 }
 .hero-caption-plus {
   color: var(--color-teal);
@@ -803,6 +814,8 @@ h1, h2, h3, h4, h5, h6, .heading-editorial {
   color: var(--color-text-body);
   margin-top: 3px;
   line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 .hero-caption-location {
   margin-top: 10px;
@@ -811,9 +824,11 @@ h1, h2, h3, h4, h5, h6, .heading-editorial {
   font-family: var(--font-heading);
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-muted);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* Meet Dr. Sethi Portrait Card - Cleanly Framed & Card Below */

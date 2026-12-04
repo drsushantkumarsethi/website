@@ -45,9 +45,9 @@ export default function SiteHeader() {
               <span>Hospital: +91 80936 85878 (10 AM–5 PM)</span>
             </a>
             <span className="topbar-sep">•</span>
-            <a href="tel:+917683931235" className="topbar-item" title="Evening Clinic Booking">
+            <a href="tel:+917683931235" className="topbar-item" title="Morning & Evening Clinic Booking">
               <Clock size={12} className="topbar-icon" />
-              <span>Clinic: +91 76839 31235 (6:30 PM–8:30 PM)</span>
+              <span>Clinic: +91 76839 31235 (8:30 AM–10 AM | 6:30 PM–8:30 PM)</span>
             </a>
           </div>
           <div className="header-top-right">

@@ -124,7 +124,7 @@ export default function SiteFooter() {
               <strong className="contact-timings-title">Hospital &amp; Clinic Timings:</strong>
               <div className="timing-line">• <strong>Apollo Hospitals OPD:</strong> Mon – Sat: 10:00 AM – 5:00 PM</div>
               <div className="timing-line" style={{ paddingLeft: '10px', opacity: 0.9 }}>Booking &amp; WhatsApp: <a href="https://wa.me/918093685878" target="_blank" rel="noopener noreferrer" style={{ color: '#ffe8a3', textDecoration: 'underline' }}>+91 80936 85878</a></div>
-              <div className="timing-line" style={{ marginTop: '4px' }}>• <strong>Evening Clinic:</strong> Mon – Sat: 6:30 PM – 8:30 PM</div>
+              <div className="timing-line" style={{ marginTop: '4px' }}>• <strong>Clinic Chamber (Mon – Sat):</strong> 8:30 AM – 10:00 AM &amp; 6:30 PM – 8:30 PM</div>
               <div className="timing-line" style={{ paddingLeft: '10px', opacity: 0.9 }}>Booking &amp; WhatsApp: <a href="https://wa.me/917683931235" target="_blank" rel="noopener noreferrer" style={{ color: '#ffe8a3', textDecoration: 'underline' }}>+91 76839 31235</a></div>
               <div className="timing-location" style={{ marginTop: '6px' }}>Bhubaneswar, Odisha</div>
             </div>

@@ -28,10 +28,10 @@ export default function AppointmentModal({
     fullName: '',
     phone: '',
     email: '',
-    preferredLocation: doctorData?.clinics?.[0]?.id || 'bhubaneswar-main',
+    preferredLocation: doctorData?.clinics?.[0]?.id || 'apollo-hospital',
     serviceArea: 'General Gastroenterology Consultation',
     preferredDate: '',
-    preferredTime: 'Morning (10:00 AM - 1:00 PM)',
+    preferredTime: 'Hospital Morning (10:00 AM - 1:00 PM)',
     symptomNotes: '',
     confirmedNonEmergency: false
   });
@@ -43,9 +43,13 @@ export default function AppointmentModal({
 
   useEffect(() => {
     if (isOpen) {
+      const targetLocation = preselectedClinicId || doctorData?.clinics?.[0]?.id || 'apollo-hospital';
       setFormData(prev => ({
         ...prev,
-        preferredLocation: preselectedClinicId || doctorData?.clinics?.[0]?.id || 'bhubaneswar-main',
+        preferredLocation: targetLocation,
+        preferredTime: targetLocation === 'clinic-chamber'
+          ? 'Morning Clinic (8:30 AM - 10:00 AM)'
+          : 'Hospital Morning (10:00 AM - 1:00 PM)',
         serviceArea: preselectedServiceId || 'General Gastroenterology Consultation'
       }));
       setCustomServiceText('');
@@ -129,10 +133,10 @@ Submitted via Dr. Sushant Kumar Sethi Consultation Desk`;
       fullName: '',
       phone: '',
       email: '',
-      preferredLocation: clinicsList[0]?.id || 'bhubaneswar-main',
+      preferredLocation: clinicsList[0]?.id || 'apollo-hospital',
       serviceArea: 'General Gastroenterology Consultation',
       preferredDate: '',
-      preferredTime: 'Morning (10:00 AM - 1:00 PM)',
+      preferredTime: 'Hospital Morning (10:00 AM - 1:00 PM)',
       symptomNotes: '',
       confirmedNonEmergency: false
     });
@@ -280,7 +284,9 @@ Submitted via Dr. Sushant Kumar Sethi Consultation Desk`;
                       setFormData({
                         ...formData,
                         preferredLocation: loc,
-                        preferredTime: loc === 'clinic-chamber' ? 'Evening Clinic (6:30 PM - 8:30 PM)' : 'Morning (10:00 AM - 1:00 PM)'
+                        preferredTime: loc === 'clinic-chamber'
+                          ? 'Morning Clinic (8:30 AM - 10:00 AM)'
+                          : 'Hospital Morning (10:00 AM - 1:00 PM)'
                       });
                     }}
                     className="form-select"
@@ -391,8 +397,9 @@ Submitted via Dr. Sushant Kumar Sethi Consultation Desk`;
                     onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
                     className="form-select"
                   >
-                    <option value="Morning (10:00 AM - 1:00 PM)">Hospital Morning (10:00 AM - 1:00 PM)</option>
-                    <option value="Afternoon (2:00 PM - 5:00 PM)">Hospital Afternoon (2:00 PM - 5:00 PM)</option>
+                    <option value="Morning Clinic (8:30 AM - 10:00 AM)">Morning Clinic (8:30 AM - 10:00 AM)</option>
+                    <option value="Hospital Morning (10:00 AM - 1:00 PM)">Hospital Morning (10:00 AM - 1:00 PM)</option>
+                    <option value="Hospital Afternoon (2:00 PM - 5:00 PM)">Hospital Afternoon (2:00 PM - 5:00 PM)</option>
                     <option value="Evening Clinic (6:30 PM - 8:30 PM)">Evening Clinic (6:30 PM - 8:30 PM)</option>
                   </select>
                 </div>

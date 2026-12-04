@@ -507,7 +507,7 @@ export const doctorData = {
       {
         id: 'faq-1',
         question: 'How do I request an appointment?',
-        answer: 'You can submit an appointment request directly through our online consultation form by selecting your preferred location and time, or reach our booking & WhatsApp desks: Hospital (+91 80936 85878, Mon–Sat 10:00 AM – 5:00 PM) and Evening Clinic (+91 76839 31235, Mon–Sat 6:30 PM – 8:30 PM).'
+        answer: 'You can submit an appointment request directly through our online consultation form by selecting your preferred location and time, or reach our booking & WhatsApp desks: Hospital (+91 80936 85878, Mon–Sat 10:00 AM – 5:00 PM) and Clinic (+91 76839 31235, Mon–Sat 8:30 AM – 10:00 AM & 6:30 PM – 8:30 PM).'
       },
       {
         id: 'faq-2',
@@ -556,16 +556,16 @@ export const doctorData = {
       id: 'clinic-chamber',
       name: "Dr. Sushant Sethi Clinic & Diagnostics",
       facilityType: 'Outpatient Clinic & Diagnostics',
-      affiliationType: 'Evening Consultation Clinic',
+      affiliationType: 'Clinic Consultations & Diagnostics',
       hospital: 'Consultation Chamber',
       address: 'Bhubaneswar, Odisha',
       city: 'Bhubaneswar',
       phone: '+91 76839 31235',
       whatsapp: '917683931235',
-      timing: 'Monday – Saturday: 06:30 PM – 08:30 PM',
+      timing: 'Monday – Saturday: 08:30 AM – 10:00 AM & 06:30 PM – 08:30 PM',
       consultationDays: 'Monday – Saturday',
-      consultationTimings: 'Monday – Saturday: 06:30 PM – 08:30 PM (Evening Clinic)',
-      bookingInstructions: 'Evening consultation & diagnostic evaluation. Booking & WhatsApp: +91 76839 31235.',
+      consultationTimings: 'Morning: 08:30 AM – 10:00 AM | Evening: 06:30 PM – 08:30 PM',
+      bookingInstructions: 'Morning & evening clinic consultations and diagnostic evaluation. Booking & WhatsApp: +91 76839 31235.',
       image: '/images/clinic-consultation-chamber.jpg',
       labImage: '/images/clinic-diagnostics-lab.jpg',
       mapsUrl: 'https://maps.google.com/?q=Bhubaneswar+Odisha',
@@ -630,7 +630,7 @@ export const doctorData = {
     city: 'Bhubaneswar',
     hospital: 'Apollo Hospitals, Bhubaneswar',
     hospitalTimings: 'Monday – Saturday: 10:00 AM – 05:00 PM',
-    clinicTimings: 'Monday – Saturday: 06:30 PM – 08:30 PM'
+    clinicTimings: 'Monday – Saturday: 08:30 AM – 10:00 AM & 06:30 PM – 08:30 PM'
   },
   services: [
     { id: 'gerd', title: 'Acid Reflux & GERD Management' },

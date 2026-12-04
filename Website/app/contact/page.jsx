@@ -24,7 +24,7 @@ export default function ContactPage() {
     preferredClinic: 'Apollo Hospitals, Bhubaneswar',
     serviceType: 'General Outpatient Gastroenterology',
     datePreference: '',
-    timeWindow: 'Morning (10:00 AM - 1:00 PM)',
+    timeWindow: 'Hospital Morning (10:00 AM - 1:00 PM)',
     message: '',
     emergencyAck: false
   });
@@ -224,7 +224,16 @@ export default function ContactPage() {
                     </label>
                     <select
                       value={formData.preferredClinic}
-                      onChange={(e) => setFormData({ ...formData, preferredClinic: e.target.value })}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setFormData({
+                          ...formData,
+                          preferredClinic: val,
+                          timeWindow: val.includes('Clinic')
+                            ? 'Morning Clinic (8:30 AM - 10:00 AM)'
+                            : 'Hospital Morning (10:00 AM - 1:00 PM)'
+                        });
+                      }}
                       style={{
                         width: '100%',
                         padding: '10px 14px',
@@ -234,7 +243,7 @@ export default function ContactPage() {
                       }}
                     >
                       <option value="Apollo Hospitals, Bhubaneswar">Apollo Hospitals, Bhubaneswar (Hospital OPD: 10:00 AM - 5:00 PM)</option>
-                      <option value="Dr. Sushant Sethi Clinic & Diagnostics">Dr. Sushant Sethi Clinic &amp; Diagnostics (Evening Clinic: 6:30 PM - 8:30 PM)</option>
+                      <option value="Dr. Sushant Sethi Clinic & Diagnostics">Dr. Sushant Sethi Clinic &amp; Diagnostics (8:30 AM - 10:00 AM &amp; 6:30 PM - 8:30 PM)</option>
                     </select>
                   </div>
                 </div>
@@ -279,8 +288,9 @@ export default function ContactPage() {
                         fontSize: '0.92rem'
                       }}
                     >
-                      <option value="Morning (10:00 AM - 1:00 PM)">Hospital Morning (10:00 AM - 1:00 PM)</option>
-                      <option value="Afternoon (2:00 PM - 5:00 PM)">Hospital Afternoon (2:00 PM - 5:00 PM)</option>
+                      <option value="Morning Clinic (8:30 AM - 10:00 AM)">Morning Clinic (8:30 AM - 10:00 AM)</option>
+                      <option value="Hospital Morning (10:00 AM - 1:00 PM)">Hospital Morning (10:00 AM - 1:00 PM)</option>
+                      <option value="Hospital Afternoon (2:00 PM - 5:00 PM)">Hospital Afternoon (2:00 PM - 5:00 PM)</option>
                       <option value="Evening Clinic (6:30 PM - 8:30 PM)">Evening Clinic (6:30 PM - 8:30 PM)</option>
                     </select>
                   </div>
@@ -360,7 +370,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div style={{ padding: '10px 12px', borderRadius: '8px', background: '#ffffff', border: '1px solid var(--color-border-light)' }}>
-                    <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#354d1d', textTransform: 'uppercase' }}>Evening Clinic Desk</div>
+                    <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#354d1d', textTransform: 'uppercase' }}>Clinic Chamber Desk</div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px', flexWrap: 'wrap', gap: '8px' }}>
                       <a href="tel:+917683931235" className="link-with-arrow" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-primary)' }}>
                         <span>+91 76839 31235</span>
@@ -392,7 +402,8 @@ export default function ContactPage() {
                 </div>
                 <div style={{ fontSize: '0.85rem', color: 'var(--color-text-body)', lineHeight: '1.5' }}>
                   <div>• <strong>Apollo Hospitals OPD:</strong> Mon – Sat: 10:00 AM – 05:00 PM</div>
-                  <div>• <strong>Evening Clinic:</strong> Mon – Sat: 06:30 PM – 08:30 PM</div>
+                  <div>• <strong>Clinic Morning:</strong> Mon – Sat: 08:30 AM – 10:00 AM</div>
+                  <div>• <strong>Clinic Evening:</strong> Mon – Sat: 06:30 PM – 08:30 PM</div>
                   <div style={{ marginTop: '4px', color: 'var(--color-text-muted)' }}>Prior appointment allocation recommended</div>
                 </div>
               </div>

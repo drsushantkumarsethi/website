@@ -376,7 +376,7 @@ Thank you.`;
                       onChange={(e) => {
                         const val = e.target.value;
                         setPreferredLocation(val);
-                        setSelectedTime(val.toLowerCase().includes('clinic') ? '18:30' : '10:30');
+                        setSelectedTime(val.toLowerCase().includes('clinic') ? '08:30' : '10:30');
                       }}
                       style={{
                         width: '100%',
@@ -388,7 +388,7 @@ Thank you.`;
                       }}
                     >
                       <option value="Apollo Hospitals, Bhubaneswar (10:00 AM – 5:00 PM)">Apollo Hospitals, Bhubaneswar — Mon–Sat: 10:00 AM – 5:00 PM (+91 80936 85878)</option>
-                      <option value="Dr. Sushant Sethi Clinic & Diagnostics (6:30 PM – 8:30 PM)">Evening Clinic &amp; Diagnostics — Mon–Sat: 6:30 PM – 8:30 PM (+91 76839 31235)</option>
+                      <option value="Dr. Sushant Sethi Clinic & Diagnostics (8:30 AM – 10:00 AM & 6:30 PM – 8:30 PM)">Clinic &amp; Diagnostics — Mon–Sat: 8:30 AM – 10:00 AM &amp; 6:30 PM – 8:30 PM (+91 76839 31235)</option>
                     </select>
                   </div>
 
@@ -534,7 +534,8 @@ Thank you.`;
                   (<a href="https://wa.me/918093685878" target="_blank" rel="noopener noreferrer" style={{ color: '#15803d', fontWeight: 700, textDecoration: 'underline' }}>WhatsApp Hospital</a>)
                 </div>
                 <div>
-                  <strong>Evening Clinic:</strong> Mon–Sat: 6:30 PM – 8:30 PM<br />
+                  <strong>Clinic &amp; Diagnostics (Mon–Sat):</strong><br />
+                  Morning: 8:30 AM – 10:00 AM | Evening: 6:30 PM – 8:30 PM<br />
                   Call / WhatsApp: <a href="tel:+917683931235" style={{ color: 'var(--color-navy)', fontWeight: 700 }}>+91 76839 31235</a>{' '}
                   (<a href="https://wa.me/917683931235" target="_blank" rel="noopener noreferrer" style={{ color: '#15803d', fontWeight: 700, textDecoration: 'underline' }}>WhatsApp Clinic</a>)
                 </div>

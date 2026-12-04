@@ -45,7 +45,7 @@ export default function ClinicCard({ clinic, onBookAtClinic }) {
             letterSpacing: '0.04em',
             textTransform: 'uppercase'
           }}>
-            {clinic.id === 'apollo-hospital' ? 'Hospital Consultation Center' : 'Evening Clinic & Diagnostics'}
+            {clinic.id === 'apollo-hospital' ? 'Hospital Consultation Center' : 'Clinic Chamber & Diagnostics'}
           </div>
         </div>
       )}
